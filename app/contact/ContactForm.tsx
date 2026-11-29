@@ -48,10 +48,6 @@ const serviceOptions = [
     label: "Build With GID opportunity",
   },
   {
-    value: "papertalk",
-    label: "PaperTalk accessibility solution",
-  },
-  {
     value: "partnership",
     label: "Partnership or strategic support",
   },
