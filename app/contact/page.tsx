@@ -1,6 +1,5 @@
 import Link from "next/link";
 import type { Metadata } from "next";
-import { Suspense } from "react";
 import {
   ArrowRight,
   Building2,
@@ -10,29 +9,85 @@ import {
   MapPin,
   ShieldCheck,
 } from "lucide-react";
-import ContactForm from "./ContactForm";
 
 export const metadata: Metadata = {
   title: "Contact GID Technologies",
   description:
-    "Contact GID Technologies in Lagos, Nigeria to discuss business websites, custom software, digital visibility and practical technology solutions.",
+    "Contact GID Technologies in Lagos, Nigeria for business websites, custom software, digital visibility and practical technology solutions.",
   alternates: {
     canonical: "/contact",
   },
 };
 
+type PageProps = {
+  searchParams: Promise<{
+    service?: string | string[];
+    path?: string | string[];
+  }>;
+};
+
+const serviceLabels: Record<string, string> = {
+  consultation: "General business consultation",
+  "business-website": "Business website or digital showroom",
+  "visibility-system": "Business visibility",
+  "custom-platform": "Custom software or platform",
+  automation: "Business automation",
+  "digital-care": "Digital care and maintenance",
+  "business-system": "Business system",
+  "business-ai": "Business intelligence",
+  "workflow-audit": "Workflow or technology audit",
+  "build-with-gid": "Build With GID",
+  partnership: "Business partnership",
+  other: "Other business enquiry",
+};
+
 const nextSteps = [
-  "Tell us about your business and what you need.",
-  "We review the enquiry and clarify the requirements.",
-  "If there is a fit, we agree on scope and next steps.",
+  "Send us your project or business requirements.",
+  "We review the details and clarify what is needed.",
+  "We discuss scope, delivery and the appropriate next step.",
 ];
 
-export default function ContactPage() {
+function getFirst(value: string | string[] | undefined) {
+  return Array.isArray(value) ? value[0] : value;
+}
+
+export default async function ContactPage({ searchParams }: PageProps) {
+  const params = await searchParams;
+  const requestedService = getFirst(params.service);
+
+  const selectedService =
+    requestedService && serviceLabels[requestedService]
+      ? serviceLabels[requestedService]
+      : "General business enquiry";
+
+  const subject = `GIDTech — ${selectedService}`;
+
+  const body = [
+    "Hello GID Technologies,",
+    "",
+    `I'm contacting you about: ${selectedService}`,
+    "",
+    "My name:",
+    "",
+    "Business or organisation:",
+    "",
+    "What I need:",
+    "",
+    "Preferred contact method:",
+    "",
+    "Thank you.",
+  ].join("\n");
+
+  const emailHref =
+    `mailto:gidtech8@gmail.com` +
+    `?subject=${encodeURIComponent(subject)}` +
+    `&body=${encodeURIComponent(body)}`;
+
   return (
     <main className="min-h-screen bg-black text-white">
-      {/* PAGE INTRODUCTION */}
       <section className="section-shell mx-auto max-w-7xl px-5 pb-24 pt-32 md:px-8 md:pb-28 md:pt-40">
-        <div className="grid gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
+        {/* INTRODUCTION */}
+        <div className="grid items-center gap-10 lg:grid-cols-[1.1fr_0.9fr]">
           <div>
             <p className="mb-5 text-xs font-semibold uppercase tracking-[0.25em] text-neutral-500">
               Contact GID Technologies
@@ -46,31 +101,32 @@ export default function ContactPage() {
             </h1>
 
             <p className="mt-6 max-w-2xl text-base leading-8 text-neutral-400 md:text-lg">
-              Tell us what your business needs. Whether it's a professional
-              website, custom software or a better way to manage your digital
-              operations, we're ready to discuss the possibilities.
+              Tell us what your business needs. We work on professional
+              websites, custom software, business visibility and practical
+              digital solutions.
             </p>
 
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <a
-                href="#contact-form"
+                href={emailHref}
                 className="inline-flex items-center justify-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-semibold text-black transition hover:bg-neutral-200"
               >
-                Start an Enquiry
+                <Mail className="h-4 w-4" aria-hidden="true" />
+                Email Your Enquiry
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </a>
 
               <a
-                href="mailto:gidtech8@gmail.com?subject=GID%20Technologies%20Business%20Enquiry"
+                href="#contact-form"
                 className="inline-flex items-center justify-center gap-2 rounded-full border border-white/15 px-6 py-3 text-sm font-semibold text-white transition hover:bg-white/[0.08]"
               >
-                <Mail className="h-4 w-4" aria-hidden="true" />
-                Send an Email
+                How to Get Started
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </a>
             </div>
           </div>
 
-          {/* COMPANY CONTACT DETAILS */}
+          {/* COMPANY DETAILS */}
           <aside className="rounded-[1.75rem] border border-white/10 bg-white/[0.035] p-6 md:p-8">
             <div className="flex items-center gap-3">
               <span className="flex h-12 w-12 items-center justify-center rounded-xl border border-white/10 bg-white/[0.05]">
@@ -79,7 +135,7 @@ export default function ContactPage() {
 
               <div>
                 <p className="text-xs uppercase tracking-[0.2em] text-neutral-500">
-                  Company contact
+                  Company Contact
                 </p>
                 <p className="mt-1 font-semibold text-white">
                   GID Technologies
@@ -91,7 +147,7 @@ export default function ContactPage() {
               <div>
                 <p className="mb-2 flex items-center gap-2 text-xs text-neutral-500">
                   <Mail className="h-4 w-4" aria-hidden="true" />
-                  Email
+                  Business enquiries
                 </p>
 
                 <a
@@ -123,44 +179,85 @@ export default function ContactPage() {
           </aside>
         </div>
 
-        {/* PRESERVE CONTACT FORM INTEGRATION */}
+        {/* KEEP EXISTING CONTACT DEEP LINKS WORKING */}
         <section
           id="contact-form"
-          aria-labelledby="form-title"
+          aria-labelledby="contact-method-title"
           className="mt-16 scroll-mt-28 md:mt-24"
         >
           <div className="mb-8 max-w-3xl">
             <p className="text-xs font-semibold uppercase tracking-[0.25em] text-neutral-500">
-              Project enquiry
+              Start a business conversation
             </p>
 
             <h2
-              id="form-title"
+              id="contact-method-title"
               className="mt-4 text-balance text-3xl font-semibold tracking-[-0.04em] text-white md:text-4xl"
             >
               Tell us what you're working on.
             </h2>
 
             <p className="mt-4 text-sm leading-7 text-neutral-400 md:text-base">
-              Share the details you have. You don't need a finished technical
-              specification to start a conversation.
+              Send your enquiry directly to our business email. You can share
+              your requirements even if the project is still at an early stage.
             </p>
           </div>
 
-          <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_300px] lg:items-start">
-            <div className="min-w-0">
-              <Suspense
-                fallback={
-                  <div className="rounded-[2rem] border border-white/10 bg-white/[0.035] p-8 text-sm text-neutral-400">
-                    Loading enquiry form…
-                  </div>
-                }
+          <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_320px]">
+            {/* EMAIL-FIRST ENQUIRY */}
+            <div className="rounded-[2rem] border border-white/10 bg-white/[0.035] p-7 md:p-10">
+              <span className="flex h-14 w-14 items-center justify-center rounded-2xl border border-white/15 bg-white/[0.06]">
+                <Mail className="h-6 w-6 text-white" aria-hidden="true" />
+              </span>
+
+              <h3 className="mt-7 text-2xl font-semibold tracking-[-0.03em] text-white md:text-3xl">
+                Email GID Technologies
+              </h3>
+
+              <p className="mt-4 max-w-xl text-sm leading-7 text-neutral-400 md:text-base">
+                Use our official company email to discuss your business, service
+                requirements, proposed project or collaboration.
+              </p>
+
+              <div className="mt-7 rounded-2xl border border-white/10 bg-black/50 p-5">
+                <p className="text-xs font-medium uppercase tracking-[0.18em] text-neutral-500">
+                  Enquiry category
+                </p>
+
+                <p className="mt-2 text-sm font-semibold text-white">
+                  {selectedService}
+                </p>
+              </div>
+
+              <div className="mt-5 rounded-2xl border border-white/10 bg-black/50 p-5">
+                <p className="text-xs font-medium uppercase tracking-[0.18em] text-neutral-500">
+                  Send to
+                </p>
+
+                <a
+                  href={emailHref}
+                  className="mt-2 block break-all text-lg font-semibold text-white transition hover:text-neutral-300"
+                >
+                  gidtech8@gmail.com
+                </a>
+              </div>
+
+              <a
+                href={emailHref}
+                className="mt-8 inline-flex w-full items-center justify-center gap-2 rounded-full bg-white px-6 py-3.5 text-sm font-semibold text-black transition hover:bg-neutral-200 sm:w-auto"
               >
-                <ContactForm />
-              </Suspense>
+                Compose Your Enquiry
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </a>
+
+              <p className="mt-5 max-w-lg text-xs leading-6 text-neutral-500">
+                This button opens your device's email application with an
+                enquiry template. Alternatively, copy the address above into
+                your preferred email service.
+              </p>
             </div>
 
-            {/* SUPPORTING CONTEXT */}
+            {/* CUSTOMER GUIDANCE */}
             <aside className="space-y-5">
               <div className="rounded-[1.75rem] border border-white/10 bg-white/[0.03] p-6">
                 <p className="text-xs font-semibold uppercase tracking-[0.2em] text-neutral-500">
@@ -190,47 +287,28 @@ export default function ContactPage() {
                   />
 
                   <p className="text-sm font-semibold text-white">
-                    A clear starting point
+                    Clear project scope
                   </p>
                 </div>
 
                 <p className="mt-3 text-sm leading-7 text-neutral-400">
-                  Project scope, delivery terms and external expenses are
-                  discussed before work begins.
+                  Deliverables, professional fees, timelines and external costs
+                  are agreed before execution begins.
                 </p>
-              </div>
-
-              <div className="rounded-[1.75rem] border border-white/10 bg-white/[0.03] p-6">
-                <p className="text-sm font-semibold text-white">
-                  Prefer email?
-                </p>
-
-                <p className="mt-2 text-sm leading-7 text-neutral-400">
-                  You can send your project details directly to our company
-                  inbox.
-                </p>
-
-                <a
-                  href="mailto:gidtech8@gmail.com?subject=New%20Project%20Enquiry"
-                  className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-white transition hover:text-neutral-300"
-                >
-                  Email GIDTech
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                </a>
               </div>
             </aside>
           </div>
         </section>
 
-        {/* SECONDARY NAVIGATION */}
+        {/* CONTINUE EXPLORING */}
         <div className="mt-16 flex flex-col justify-between gap-6 border-t border-white/10 pt-8 sm:flex-row sm:items-center">
           <div>
             <p className="text-sm font-semibold text-white">
-              Want to explore our work first?
+              Explore GID Technologies
             </p>
 
             <p className="mt-2 text-sm text-neutral-400">
-              See our services or visit a working GID Technologies product.
+              Learn about our services and working digital products.
             </p>
           </div>
 
