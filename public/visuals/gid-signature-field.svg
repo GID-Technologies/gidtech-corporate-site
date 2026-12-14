@@ -1,0 +1,112 @@
+
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="1600"
+  height="800"
+  viewBox="0 0 1600 800"
+  fill="none"
+>
+  <defs>
+    <linearGradient
+      id="flight"
+      x1="720"
+      y1="780"
+      x2="1550"
+      y2="80"
+      gradientUnits="userSpaceOnUse"
+    >
+      <stop offset="0" stop-color="#F2EEE5" stop-opacity="0"/>
+      <stop offset=".25" stop-color="#F2EEE5" stop-opacity=".04"/>
+      <stop offset=".55" stop-color="#F2EEE5" stop-opacity=".22"/>
+      <stop offset=".8" stop-color="#C3C9D4" stop-opacity=".42"/>
+      <stop offset="1" stop-color="#C3C9D4" stop-opacity=".12"/>
+    </linearGradient>
+
+    <linearGradient
+      id="ember"
+      x1="800"
+      y1="800"
+      x2="1560"
+      y2="60"
+      gradientUnits="userSpaceOnUse"
+    >
+      <stop offset="0" stop-color="#FD684A" stop-opacity="0"/>
+      <stop offset=".35" stop-color="#FD684A" stop-opacity=".06"/>
+      <stop offset=".65" stop-color="#FF947B" stop-opacity=".42"/>
+      <stop offset=".85" stop-color="#FD684A" stop-opacity=".5"/>
+      <stop offset="1" stop-color="#FD684A" stop-opacity=".08"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Primary flight geometry.
+       Concentrated away from the main reading area. -->
+
+  <g
+    stroke="url(#flight)"
+    stroke-width="1.5"
+    stroke-linecap="round"
+  >
+    <path d="M690 860 C1080 740 830 250 1660 -110"/>
+    <path d="M770 860 C1150 750 910 280 1660 -30"/>
+    <path d="M850 860 C1220 770 990 310 1660 50"/>
+    <path d="M930 860 C1290 790 1070 350 1660 130"/>
+    <path d="M1010 860 C1360 810 1150 390 1660 215"/>
+    <path d="M1090 860 C1430 830 1230 440 1660 305"/>
+  </g>
+
+  <!-- Restrained Ember highlights -->
+
+  <g
+    stroke="url(#ember)"
+    stroke-width="1.8"
+    stroke-linecap="round"
+  >
+    <path d="M850 860 C1220 770 990 310 1660 50"/>
+    <path d="M1010 860 C1360 810 1150 390 1660 215"/>
+  </g>
+
+  <!-- Fine architectural details -->
+
+  <g
+    stroke="#F2EEE5"
+    stroke-width="1"
+    stroke-opacity=".16"
+    stroke-linecap="round"
+  >
+    <path
+      d="M1390 545 Q1480 490 1590 460"
+      stroke-dasharray="55 18 5 20"
+    />
+
+    <path
+      d="M1450 650 Q1520 610 1600 590"
+      stroke-dasharray="35 15 4 15"
+    />
+  </g>
+
+  <!-- Minimal precision anchors -->
+
+  <circle
+    cx="1450"
+    cy="155"
+    r="2"
+    fill="#FF947B"
+    opacity=".65"
+  />
+
+  <circle
+    cx="1520"
+    cy="465"
+    r="1.6"
+    fill="#F2EEE5"
+    opacity=".4"
+  />
+
+  <circle
+    cx="1360"
+    cy="610"
+    r="1.5"
+    fill="#FD684A"
+    opacity=".45"
+  />
+</svg>
