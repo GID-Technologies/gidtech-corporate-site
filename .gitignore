@@ -28,3 +28,9 @@ pnpm-debug.log*
 # system files
 .DS_Store
 Thumbs.db
+
+# TypeScript generated cache
+*.tsbuildinfo
+
+# Licensed local font assets
+/public/fonts/
