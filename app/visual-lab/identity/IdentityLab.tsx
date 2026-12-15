@@ -5,6 +5,13 @@ import Image from "next/image";
 import styles from "./identity.module.css";
 import typography from "./typography.module.css";
 
+import SignatureGraphic, {
+  type GraphicKind,
+  type GraphicTreatment,
+} from "./SignatureGraphic";
+
+import graphicsStudio from "./graphics-studio.module.css";
+
 const themes = [
   {
     name: "Original",
@@ -234,6 +241,37 @@ function Graphic({ kind }: { kind: number }) {
   );
 }
 
+type GraphicChoice = "original" | GraphicTreatment;
+
+const graphicChoices: {
+  value: GraphicChoice;
+  label: string;
+  description: string;
+}[] = [
+  {
+    value: "original",
+    label: "Original",
+    description: "The original technical illustrations.",
+  },
+  {
+    value: "architectural",
+    label: "Architectural",
+    description: "Clean geometry and technical precision.",
+  },
+  {
+    value: "dimensional",
+    label: "Dimensional",
+    description: "Layered materials, lighting and visual depth.",
+  },
+  {
+    value: "kinetic",
+    label: "Kinetic",
+    description: "Controlled movement and animated energy.",
+  },
+];
+
+const serviceGraphicKinds: GraphicKind[] = ["presence", "systems", "growth"];
+
 const services = [
   {
     title: "Business Websites & Digital Showrooms",
@@ -278,6 +316,12 @@ export default function IdentityLab() {
 
   const [bodyFont, setBodyFont] = useState<FontChoice>("satoshi");
 
+  const [graphicChoice, setGraphicChoice] = useState<GraphicChoice>("kinetic");
+
+  const activeGraphic = graphicChoices.find(
+    (choice) => choice.value === graphicChoice,
+  );
+
   const theme = themes[index];
 
   const tokens = Object.fromEntries(
@@ -307,6 +351,7 @@ export default function IdentityLab() {
     setIntensity("balanced");
     setHeadingFont("general");
     setBodyFont("satoshi");
+    setGraphicChoice("kinetic");
   }
 
   return (
@@ -428,6 +473,61 @@ export default function IdentityLab() {
                 ),
               )}
             </div>
+
+            <section
+              className={graphicsStudio.studio}
+              aria-labelledby="signature-graphics-title"
+            >
+              <div className={graphicsStudio.header}>
+                <div>
+                  <h2
+                    id="signature-graphics-title"
+                    className={graphicsStudio.title}
+                  >
+                    Signature Graphics Studio
+                  </h2>
+
+                  <p className={graphicsStudio.description}>
+                    Explore a consistent visual language for GIDTech services.
+                  </p>
+                </div>
+
+                <span className={graphicsStudio.version}>V4.02</span>
+              </div>
+
+              <div
+                className={graphicsStudio.options}
+                role="group"
+                aria-label="Graphics treatment"
+              >
+                {graphicChoices.map((choice) => (
+                  <button
+                    key={choice.value}
+                    type="button"
+                    className={graphicsStudio.option}
+                    aria-pressed={graphicChoice === choice.value}
+                    onClick={() => setGraphicChoice(choice.value)}
+                  >
+                    <span className={graphicsStudio.optionTitle}>
+                      {choice.label}
+                    </span>
+
+                    <span className={graphicsStudio.optionDescription}>
+                      {choice.description}
+                    </span>
+                  </button>
+                ))}
+              </div>
+
+              <p className={graphicsStudio.summary} aria-live="polite">
+                Current treatment: {activeGraphic?.label}. Changes apply to the
+                service graphics below.
+              </p>
+
+              <a href="#lab-services" className={graphicsStudio.previewLink}>
+                View service graphics {"\u2193"}
+              </a>
+            </section>
 
             <button type="button" className={styles.reset} onClick={resetLab}>
               Reset to Ember
@@ -612,7 +712,18 @@ export default function IdentityLab() {
                     <Arrow />
                   </div>
 
-                  <Graphic kind={i} />
+                  {graphicChoice === "original" ? (
+                    <Graphic kind={i} />
+                  ) : (
+                    <SignatureGraphic
+                      kind={serviceGraphicKinds[i]}
+                      treatment={
+                        !effects && graphicChoice === "kinetic"
+                          ? "dimensional"
+                          : graphicChoice
+                      }
+                    />
+                  )}
 
                   <h3>{service.title}</h3>
                   <p>{service.description}</p>

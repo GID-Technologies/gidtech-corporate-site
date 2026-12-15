@@ -1,0 +1,214 @@
+.stage {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 16px;
+  color: var(--lab-primary, #fd684a);
+}
+
+.canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 360 / 220;
+  overflow: hidden;
+}
+
+.object,
+.primaryObject,
+.secondaryObject,
+.layer,
+.node,
+.core,
+.orbits {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.object {
+  transition: transform 450ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ambient {
+  opacity: 0.85;
+  transition: opacity 350ms ease;
+}
+
+.floor {
+  opacity: 0.8;
+}
+
+.flightLines {
+  transition: opacity 350ms ease;
+}
+
+/* Architectural treatment */
+
+.stage[data-treatment="architectural"] .ambient {
+  opacity: 0.15;
+}
+
+.stage[data-treatment="architectural"] .floor {
+  opacity: 0.1;
+}
+
+.stage[data-treatment="architectural"] .flightLines {
+  opacity: 0.22;
+}
+
+/* Dimensional treatment */
+
+.stage[data-treatment="dimensional"] .ambient {
+  opacity: 0.85;
+}
+
+/* Kinetic treatment */
+
+.stage[data-treatment="kinetic"] .primaryObject {
+  animation: primaryFloat 5s ease-in-out infinite;
+}
+
+.stage[data-treatment="kinetic"] .secondaryObject {
+  animation: secondaryFloat 4s ease-in-out infinite;
+}
+
+.stage[data-treatment="kinetic"] .layer {
+  animation: layerFloat 5s ease-in-out infinite;
+}
+
+.stage[data-treatment="kinetic"] .core {
+  animation: corePulse 3s ease-in-out infinite;
+}
+
+.stage[data-treatment="kinetic"] .node {
+  animation: nodePulse 4s ease-in-out infinite;
+}
+
+.stage[data-treatment="kinetic"] .orbits {
+  animation: orbitDrift 18s linear infinite;
+}
+
+.stage[data-treatment="kinetic"] .ambient {
+  animation: ambientPulse 5s ease-in-out infinite;
+}
+
+/* Pointer interaction */
+
+@media (hover: hover) and (pointer: fine) {
+  .stage:hover .object {
+    transform: translateY(-4px) scale(1.025);
+  }
+
+  .stage:hover .ambient {
+    opacity: 1;
+  }
+}
+
+/* Animation definitions */
+
+@keyframes primaryFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes secondaryFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes layerFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes corePulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+
+  50% {
+    transform: scale(1.15);
+    opacity: 1;
+  }
+}
+
+@keyframes nodePulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.06);
+  }
+}
+
+@keyframes orbitDrift {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes ambientPulse {
+  0%,
+  100% {
+    opacity: 0.6;
+  }
+
+  50% {
+    opacity: 1;
+  }
+}
+
+/* Mobile performance */
+
+@media (max-width: 640px) {
+  .ambient {
+    opacity: 0.5;
+  }
+
+  .stage[data-treatment="kinetic"] .orbits,
+  .stage[data-treatment="kinetic"] .node {
+    animation: none;
+  }
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  .stage *,
+  .stage *::before,
+  .stage *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .stage:hover .object {
+    transform: none;
+  }
+}
