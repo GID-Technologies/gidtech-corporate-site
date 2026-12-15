@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type CSSProperties } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import Image from "next/image";
 import styles from "./identity.module.css";
 import typography from "./typography.module.css";
@@ -11,6 +11,7 @@ import SignatureGraphic, {
 } from "./SignatureGraphic";
 
 import graphicsStudio from "./graphics-studio.module.css";
+import motion from "./motion.module.css";
 
 const themes = [
   {
@@ -318,6 +319,59 @@ export default function IdentityLab() {
 
   const [graphicChoice, setGraphicChoice] = useState<GraphicChoice>("kinetic");
 
+  const previewRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const preview = previewRef.current;
+
+    if (!preview) return;
+
+    const sections = Array.from(
+      preview.querySelectorAll<HTMLElement>("[data-motion-section]"),
+    );
+
+    if (!effects || !("IntersectionObserver" in window)) {
+      sections.forEach((section) => {
+        section.dataset.visible = "true";
+        section.dataset.motionActive = "true";
+      });
+
+      return;
+    }
+
+    sections.forEach((section) => {
+      delete section.dataset.visible;
+      section.dataset.motionActive = "false";
+    });
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          const section = entry.target as HTMLElement;
+
+          section.dataset.motionActive = entry.isIntersecting
+            ? "true"
+            : "false";
+
+          if (entry.isIntersecting) {
+            section.dataset.visible = "true";
+          }
+        });
+      },
+      {
+        threshold: 0.08,
+      },
+    );
+
+    sections.forEach((section) => {
+      observer.observe(section);
+    });
+
+    return () => {
+      observer.disconnect();
+    };
+  }, [effects]);
+
   const activeGraphic = graphicChoices.find(
     (choice) => choice.value === graphicChoice,
   );
@@ -362,7 +416,7 @@ export default function IdentityLab() {
         aria-label="Visual experiment controls"
       >
         <div className={styles.inner}>
-          <p className={styles.eyebrow}>Internal design experiment / V4.01</p>
+          <p className={styles.eyebrow}>Internal design experiment / V4.03</p>
 
           <h1>GIDTech Visual Identity Lab</h1>
 
@@ -562,8 +616,9 @@ export default function IdentityLab() {
       </section>
 
       <div
+        ref={previewRef}
         id="lab-preview"
-        className={`${styles.preview} ${typography.typography}`}
+        className={`${styles.preview} ${typography.typography} ${motion.motion}`}
         data-mode={mode}
         data-effects={effects ? "on" : "off"}
         data-intensity={intensity}
@@ -601,7 +656,11 @@ export default function IdentityLab() {
           </div>
         </div>
 
-        <section id="lab-hero" className={`${styles.hero} ${styles.section}`}>
+        <section
+          id="lab-hero"
+          className={`${styles.hero} ${styles.section}`}
+          data-motion-section
+        >
           <div className={`${styles.inner} ${styles.heroInner}`}>
             <div>
               <p className={styles.tag}>
@@ -637,8 +696,10 @@ export default function IdentityLab() {
 
             <div className={styles.heroArt} aria-hidden="true">
               {art === "cinematic" ? (
-                <div className={styles.sculpture}>
-                  <div className={styles.halo} />
+                <div
+                  className={`${styles.sculpture} ${motion.sculptureMotion}`}
+                >
+                  <div className={`${styles.halo} ${motion.atmosphere}`} />
                   <div className={styles.ring} />
                   <div className={styles.ringInner} />
                   <div className={styles.floorLight} />
@@ -695,7 +756,8 @@ export default function IdentityLab() {
 
         <section
           id="lab-services"
-          className={`${styles.services} ${styles.section}`}
+          className={`${styles.services} ${styles.section} ${motion.reveal}`}
+          data-motion-section
         >
           <div className={styles.inner}>
             <p className={styles.eyebrow}>What we do</p>
@@ -737,7 +799,11 @@ export default function IdentityLab() {
           </div>
         </section>
 
-        <section id="lab-proof" className={`${styles.proof} ${styles.section}`}>
+        <section
+          id="lab-proof"
+          className={`${styles.proof} ${styles.section} ${motion.reveal}`}
+          data-motion-section
+        >
           <div className={`${styles.inner} ${styles.proofGrid}`}>
             <div>
               <p className={styles.eyebrow}>Proof of work</p>
@@ -786,7 +852,10 @@ export default function IdentityLab() {
           </div>
         </section>
 
-        <section className={`${styles.process} ${styles.section}`}>
+        <section
+          className={`${styles.process} ${styles.section} ${motion.reveal}`}
+          data-motion-section
+        >
           <div className={styles.inner}>
             <p className={styles.eyebrow}>Working with GID</p>
 
@@ -812,7 +881,8 @@ export default function IdentityLab() {
 
         <section
           id="lab-contact"
-          className={`${styles.contact} ${styles.section}`}
+          className={`${styles.contact} ${styles.section} ${motion.reveal}`}
+          data-motion-section
         >
           <div className={`${styles.inner} ${styles.contactInner}`}>
             <div>

@@ -1,0 +1,214 @@
+/* GIDTech Visual Identity V4.03
+   Motion and Atmosphere System
+   Scoped to the Visual Identity Lab.
+*/
+
+.motion {
+  --gid-motion-fast: 180ms;
+  --gid-motion-normal: 350ms;
+  --gid-motion-slow: 700ms;
+
+  --gid-motion-ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --gid-atmosphere-duration: 14s;
+  --gid-sculpture-duration: 8s;
+}
+
+/* Ambient atmosphere */
+
+.atmosphere {
+  animation: atmosphereBreathing var(--gid-atmosphere-duration) ease-in-out
+    infinite;
+
+  transform-origin: center;
+}
+
+/* Hero sculpture */
+
+.sculptureMotion {
+  animation: sculptureDrift var(--gid-sculpture-duration) ease-in-out infinite;
+
+  transform-origin: center;
+}
+
+/* Controlled interactive feedback */
+
+.interactive {
+  transition:
+    transform var(--gid-motion-normal) var(--gid-motion-ease),
+    border-color var(--gid-motion-fast) ease,
+    background-color var(--gid-motion-fast) ease,
+    box-shadow var(--gid-motion-normal) ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .interactive:hover {
+    transform: translateY(-3px);
+  }
+}
+
+.interactive:active {
+  transform: scale(0.985);
+}
+
+/* Keyboard accessibility */
+
+.motion :is(a, button, input):focus-visible {
+  outline: 2px solid var(--lab-accent, #fd684a);
+  outline-offset: 5px;
+}
+
+/* Optional section choreography */
+
+.reveal[data-visible="true"] {
+  animation: sectionArrival var(--gid-motion-slow) var(--gid-motion-ease) both;
+}
+
+/* Coordinated entrance delays */
+
+.delayOne {
+  animation-delay: 80ms;
+}
+
+.delayTwo {
+  animation-delay: 160ms;
+}
+
+.delayThree {
+  animation-delay: 240ms;
+}
+
+/* Animation definitions */
+
+@keyframes atmosphereBreathing {
+  0%,
+  100% {
+    opacity: 0.8;
+    transform: scale(1);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.045);
+  }
+}
+
+@keyframes sculptureDrift {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-9px);
+  }
+}
+
+@keyframes sectionArrival {
+  from {
+    opacity: 0.65;
+    transform: translateY(14px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Mobile motion budget */
+
+@media (max-width: 640px) {
+  .motion {
+    --gid-atmosphere-duration: 20s;
+    --gid-sculpture-duration: 12s;
+    --gid-motion-slow: 450ms;
+  }
+
+  .atmosphere {
+    animation: none;
+  }
+
+  .reveal[data-visible="true"] {
+    animation: none;
+  }
+}
+
+/* Manual effects control */
+
+.motion[data-effects="off"],
+.motion[data-effects="off"] *,
+.motion[data-effects="off"] *::before,
+.motion[data-effects="off"] *::after {
+  animation: none !important;
+  transition: none !important;
+}
+
+.motion[data-effects="off"] .interactive:hover,
+.motion[data-effects="off"] .interactive:active {
+  transform: none;
+}
+
+/* Respect operating-system accessibility settings */
+
+@media (prefers-reduced-motion: reduce) {
+  .motion,
+  .motion *,
+  .motion *::before,
+  .motion *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+
+  .motion .interactive:hover,
+  .motion .interactive:active {
+    transform: none;
+  }
+}
+
+/* V4.03: viewport-aware motion management */
+
+.motion [data-motion-active="false"] *,
+.motion [data-motion-active="false"] *::before,
+.motion [data-motion-active="false"] *::after {
+  animation-play-state: paused !important;
+}
+
+/* Maintain the original halo positioning. */
+
+.atmosphere {
+  animation-name: atmosphereLight;
+}
+
+@keyframes atmosphereLight {
+  0%,
+  100% {
+    opacity: 0.8;
+  }
+
+  50% {
+    opacity: 1;
+  }
+}
+
+/* Unified preview interaction timing */
+
+.motion[data-effects="on"] a {
+  transition:
+    transform var(--gid-motion-normal) var(--gid-motion-ease),
+    background-color var(--gid-motion-fast) ease,
+    border-color var(--gid-motion-fast) ease,
+    box-shadow var(--gid-motion-normal) ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .motion[data-effects="on"] a {
+    transition: none !important;
+  }
+
+  .motion [data-motion-section],
+  .motion [data-motion-section] * {
+    animation: none !important;
+  }
+}
