@@ -1,0 +1,124 @@
+/*
+ * GID Technologies
+ * Release 02 - Kinetic Identity
+ *
+ * Production presentation layer for
+ * the original GID Signature Graphics.
+ */
+
+.frame {
+  --lab-bg: #131b2e;
+  --lab-surface: #202b40;
+  --lab-text: #f2eee5;
+  --lab-primary: #fd684a;
+  --lab-accent: #ff947b;
+
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
+
+  border: 1px solid rgba(242, 238, 229, 0.08);
+  border-radius: 18px;
+
+  background:
+    radial-gradient(
+      ellipse at 80% 10%,
+      rgba(253, 104, 74, 0.09),
+      transparent 60%
+    ),
+    linear-gradient(
+      145deg,
+      #111827,
+      #0d1424
+    );
+}
+
+.artwork {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 540px);
+  padding: 18px 24px;
+}
+
+.atmosphere {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  pointer-events: none;
+
+  background: radial-gradient(
+    ellipse at 50% 65%,
+    rgba(253, 104, 74, 0.075),
+    transparent 60%
+  );
+}
+
+.baseline {
+  position: absolute;
+  right: 15%;
+  bottom: 12px;
+  left: 15%;
+  height: 1px;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(253, 104, 74, 0.25),
+    transparent
+  );
+}
+
+/* Compact treatment for secondary services */
+
+.frame[data-compact="true"] {
+  border-radius: 14px;
+}
+
+.frame[data-compact="true"] .artwork {
+  width: min(100%, 280px);
+  padding: 4px 12px;
+}
+
+.frame[data-compact="true"] .baseline {
+  bottom: 8px;
+}
+
+/* Pause animation outside the visible viewport */
+
+.frame[data-motion-active="false"] *,
+.frame[data-motion-active="false"] *::before,
+.frame[data-motion-active="false"] *::after {
+  animation-play-state: paused !important;
+}
+
+/* Responsive presentation */
+
+@media (max-width: 640px) {
+  .frame {
+    border-radius: 14px;
+  }
+
+  .artwork {
+    padding: 8px 12px;
+  }
+
+  .frame[data-compact="true"] .artwork {
+    width: min(100%, 260px);
+    padding: 4px 8px;
+  }
+}
+
+/* Respect the visitor's motion preference */
+
+@media (prefers-reduced-motion: reduce) {
+  .frame *,
+  .frame *::before,
+  .frame *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
