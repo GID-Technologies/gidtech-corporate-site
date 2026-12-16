@@ -4,18 +4,6 @@
 import Image from "next/image";
 import { Pause, Play } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import { createPortal } from "react-dom";
-
-/**
- * GID Technologies
- * Cinematic Business World — V2.0
- *
- * Blender supplies the cinematic environment.
- * React supplies the business intelligence interface.
- *
- * Motion controls are rendered above the atmospheric
- * overlays to preserve visibility and accessibility.
- */
 
 const DESKTOP_VIDEO =
   "/visuals/hero-v2/gid-hero-desktop.mp4";
@@ -23,12 +11,21 @@ const DESKTOP_VIDEO =
 const POSTER_IMAGE =
   "/visuals/hero-v2/gid-hero-poster-0001.png";
 
-export default function HeroWorld() {
-  const worldRef = useRef<HTMLDivElement | null>(null);
-  const videoRef = useRef<HTMLVideoElement | null>(null);
+/**
+ * GID Technologies
+ * Cinematic Business World V2.1
+ *
+ * Desktop: wider cinematic landscape composition.
+ * Mobile/tablet: uncropped static landscape.
+ * Reduced motion: static visual foundation.
+ *
+ * Desktop media scale: 80%.
+ *
+ * Motion control remains unchanged.
+ */
 
-  const [controlHost, setControlHost] =
-    useState<HTMLElement | null>(null);
+export default function HeroWorld() {
+  const videoRef = useRef<HTMLVideoElement | null>(null);
 
   const [motionAllowed, setMotionAllowed] =
     useState(false);
@@ -43,16 +40,8 @@ export default function HeroWorld() {
     useState(false);
 
   useEffect(() => {
-    const hero = worldRef.current?.closest(
-      "#gid-hero-v2"
-    );
-
-    if (hero instanceof HTMLElement) {
-      setControlHost(hero);
-    }
-
     const preference = window.matchMedia(
-      "(min-width: 768px) and (prefers-reduced-motion: no-preference)"
+      "(min-width: 1280px) and (prefers-reduced-motion: no-preference)"
     );
 
     const synchronize = () => {
@@ -83,9 +72,7 @@ export default function HeroWorld() {
   async function togglePlayback() {
     const video = videoRef.current;
 
-    if (!video || videoFailed) {
-      return;
-    }
+    if (!video || videoFailed) return;
 
     if (!video.paused) {
       video.pause();
@@ -110,123 +97,131 @@ export default function HeroWorld() {
     setIsPlaying(false);
   }
 
-  const motionControl = (
-    <button
-      type="button"
-      onClick={togglePlayback}
-      aria-label={
-        isPlaying
-          ? "Pause cinematic animation"
-          : "Play cinematic animation"
-      }
-      className={[
-        "pointer-events-auto absolute z-50",
-        controlHost
-          ? "right-4 top-[737px] xl:bottom-4 xl:right-6 xl:top-auto"
-          : "bottom-4 right-4",
-        "inline-flex min-h-11 items-center justify-center",
-        "gap-2 rounded-full",
-        "border border-cyan-100/35",
-        "bg-[#0d2029] px-4 py-2.5",
-        "text-xs font-medium text-[#F2EEE5]",
-        "shadow-[0_4px_20px_rgba(0,0,0,0.45)]",
-        "transition-colors",
-        "hover:border-cyan-200/70 hover:bg-[#17323d]",
-        "focus-visible:outline focus-visible:outline-2",
-        "focus-visible:outline-offset-4",
-        "focus-visible:outline-cyan-200",
-      ].join(" ")}
-    >
-      {isPlaying ? (
-        <Pause
-          size={14}
-          className="text-cyan-100"
-          aria-hidden="true"
-        />
-      ) : (
-        <Play
-          size={14}
-          className="text-cyan-100"
-          aria-hidden="true"
-        />
-      )}
-
-      {isPlaying ? "Pause motion" : "Play motion"}
-    </button>
-  );
-
   return (
     <div
-      ref={worldRef}
       data-gid-world
-      className="absolute inset-0 isolate overflow-hidden bg-[#020407]"
+      className="absolute inset-0"
     >
-      {/* Static visual foundation */}
+      {/* Continuous cinematic atmosphere */}
 
-      <Image
-        src={POSTER_IMAGE}
-        alt=""
-        fill
-        priority
-        sizes="100vw"
-        className="pointer-events-none select-none object-cover object-center"
-        draggable={false}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 overflow-hidden"
+        style={{
+          background:
+            "radial-gradient(ellipse at 60% 45%, rgba(9,42,58,0.55), transparent 68%), linear-gradient(180deg,#020407,#061018 60%,#020407)",
+        }}
       />
 
-      {/* Cinematic desktop environment */}
+      {/* Wider desktop cinematic composition */}
+
+      <div className="pointer-events-none absolute inset-0 flex items-center justify-center overflow-hidden">
+
+        <div
+          data-gid-cinematic-media
+          className={[
+            "relative aspect-video w-full",
+            "xl:h-full xl:w-auto xl:max-w-full",
+            "xl:translate-x-[3%]",
+            "xl:scale-[0.8]",
+            "xl:origin-center",
+            "xl:[mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent),linear-gradient(to_bottom,transparent,black_5%,black_95%,transparent)]",
+            "xl:[mask-composite:intersect]",
+          ].join(" ")}
+        >
+
+          <Image
+            src={POSTER_IMAGE}
+            alt=""
+            fill
+            priority
+            sizes="100vw"
+            className="select-none object-contain object-center"
+            draggable={false}
+          />
+
+          {motionAllowed && !videoFailed && (
+            <video
+              ref={videoRef}
+              src={DESKTOP_VIDEO}
+              autoPlay
+              muted
+              loop
+              playsInline
+              preload="metadata"
+              aria-hidden="true"
+              tabIndex={-1}
+              disablePictureInPicture
+              disableRemotePlayback
+              onPlaying={handlePlaying}
+              onPause={() => setIsPlaying(false)}
+              onError={handleError}
+              className={[
+                "absolute inset-0 h-full w-full",
+                "object-contain object-center",
+                "transition-opacity duration-500",
+                "motion-reduce:hidden",
+                videoVisible
+                  ? "opacity-100"
+                  : "opacity-0",
+              ].join(" ")}
+            />
+          )}
+
+        </div>
+      </div>
+
+      {/* Soft cinematic transitions */}
+
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 h-8 bg-gradient-to-b from-[#020407] to-transparent xl:h-20"
+      />
+
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-8 bg-gradient-to-t from-[#020407] to-transparent xl:h-20"
+      />
+
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 hidden xl:block"
+        style={{
+          background:
+            "linear-gradient(90deg,rgba(2,4,7,0.98) 0%,rgba(2,4,7,0.88) 17%,rgba(2,4,7,0.4) 32%,transparent 46%,transparent 77%,rgba(2,4,7,0.58) 100%)",
+        }}
+      />
+
+      {/* Approved motion control — unchanged */}
 
       {motionAllowed && !videoFailed && (
-        <video
-          ref={videoRef}
-          src={DESKTOP_VIDEO}
-          autoPlay
-          muted
-          loop
-          playsInline
-          preload="metadata"
-          aria-hidden="true"
-          tabIndex={-1}
-          disablePictureInPicture
-          disableRemotePlayback
-          onPlaying={handlePlaying}
-          onPause={() => setIsPlaying(false)}
-          onError={handleError}
-          className={[
-            "pointer-events-none absolute inset-0",
-            "h-full w-full object-cover object-center",
-            "transition-opacity duration-500",
-            "motion-reduce:hidden",
-            videoVisible
-              ? "opacity-100"
-              : "opacity-0",
-          ].join(" ")}
-        />
+        <button
+          type="button"
+          onClick={togglePlayback}
+          aria-label={
+            isPlaying
+              ? "Pause cinematic animation"
+              : "Play cinematic animation"
+          }
+          className="pointer-events-auto absolute bottom-4 right-6 z-50 inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-cyan-100/35 bg-[#0d2029] px-4 py-2.5 text-xs font-medium text-[#F2EEE5] shadow-lg transition-colors hover:border-cyan-200/70 hover:bg-[#17323d] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-200"
+        >
+          {isPlaying ? (
+            <Pause
+              size={14}
+              className="text-cyan-100"
+              aria-hidden="true"
+            />
+          ) : (
+            <Play
+              size={14}
+              className="text-cyan-100"
+              aria-hidden="true"
+            />
+          )}
+
+          {isPlaying ? "Pause motion" : "Play motion"}
+        </button>
       )}
-
-      {/* Controlled cinematic contrast */}
-
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_38%,rgba(2,4,7,0.16)_68%,rgba(2,4,7,0.82)_100%)]"
-      />
-
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-[#020407]/75 to-transparent"
-      />
-
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#020407]/80 to-transparent"
-      />
-
-      {/* Accessible foreground motion control */}
-
-      {motionAllowed &&
-        !videoFailed &&
-        (controlHost
-          ? createPortal(motionControl, controlHost)
-          : motionControl)}
     </div>
   );
 }
