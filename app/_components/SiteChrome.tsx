@@ -2,8 +2,11 @@
 
 import type { ReactNode } from "react";
 import { usePathname } from "next/navigation";
+
 import SiteFooter from "./SiteFooter";
 import SiteHeader from "./SiteHeader";
+
+import "../_design/ember-chrome.css";
 
 type SiteChromeProps = {
   children: ReactNode;
@@ -14,6 +17,10 @@ export default function SiteChrome({
 }: SiteChromeProps) {
   const pathname = usePathname();
 
+  /*
+   * Preserve existing presentation-route behaviour.
+   * These routes manage their own presentation layout.
+   */
   const isPresentationRoute =
     pathname === "/graduation/present" ||
     pathname.startsWith("/graduation/present/");
@@ -24,9 +31,15 @@ export default function SiteChrome({
 
   return (
     <>
-      <SiteHeader />
+      <div className="gid-ember-header">
+        <SiteHeader />
+      </div>
+
       {children}
-      <SiteFooter />
+
+      <div className="gid-ember-footer">
+        <SiteFooter />
+      </div>
     </>
   );
 }
