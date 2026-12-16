@@ -1,0 +1,62 @@
+
+name: GID Unified Release Gate
+
+on:
+  pull_request:
+    branches:
+      - main
+
+  merge_group:
+    types:
+      - checks_requested
+
+  push:
+    branches:
+      - main
+
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  production-verification:
+    name: GID Production Verification
+
+    runs-on: ubuntu-latest
+
+    timeout-minutes: 20
+
+    env:
+      CI: "true"
+      NEXT_TELEMETRY_DISABLED: "1"
+
+    steps:
+      - name: Checkout integration candidate
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: Configure Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+          cache: npm
+
+      - name: Install locked dependencies
+        run: npm ci
+
+      - name: Production build
+        run: npm run build
+
+      - name: TypeScript verification
+        run: npx --no-install tsc --noEmit
+
+      - name: Record verification
+        run: |
+          echo "## GID Production Verification" >> "$GITHUB_STEP_SUMMARY"
+          echo "" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Dependencies: PASS" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Production build: PASS" >> "$GITHUB_STEP_SUMMARY"
+          echo "- TypeScript: PASS" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Commit: $GITHUB_SHA" >> "$GITHUB_STEP_SUMMARY"
