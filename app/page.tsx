@@ -7,7 +7,9 @@ import {
   Layers3,
   Workflow,
 } from "lucide-react";
+
 import ProductScreenshot from "./_components/ProductScreenshot";
+import "./_design/ember-arrival.css";
 
 export const metadata: Metadata = {
   title: "Business Websites, Software & Digital Solutions",
@@ -59,31 +61,34 @@ const process = [
   },
 ];
 
+function Arrow() {
+  return <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />;
+}
+
 function ProductionHero() {
   return (
     <section
       id="home"
       aria-labelledby="home-title"
-      className="section-shell relative overflow-hidden px-5 pb-12 pt-28 md:px-8 md:pb-16 md:pt-36 lg:pt-40"
+      className="ember-hero ember-section px-5 pb-16 pt-28 md:px-8 md:pb-24 md:pt-36 lg:pt-40"
     >
-      <div className="pointer-events-none absolute inset-0 -z-20 bg-grid-pattern bg-[size:64px_64px] opacity-40 [mask-image:linear-gradient(to_bottom,black,transparent_82%)]" />
+      <div className="ember-flight-field" aria-hidden="true" />
 
-      <div className="pointer-events-none absolute left-1/2 top-20 -z-10 h-[480px] w-[480px] -translate-x-1/2 rounded-full bg-white/[0.045] blur-3xl" />
+      <div className="ember-atmosphere" aria-hidden="true" />
 
-      <div className="mx-auto grid max-w-7xl items-center gap-10 lg:min-h-[540px] lg:grid-cols-[1.07fr_0.93fr] lg:gap-12">
-        <div className="animate-fade-up">
-          <p className="mb-6 inline-flex items-center rounded-full border border-white/15 bg-white/[0.04] px-4 py-2 text-xs font-medium text-neutral-200">
-            GID Technologies · Lagos, Nigeria
-          </p>
+      <div className="mx-auto grid max-w-7xl items-center gap-12 lg:min-h-[540px] lg:grid-cols-[1.07fr_0.93fr] lg:gap-14">
+        <div className="relative min-w-0">
+          <p className="ember-kicker mb-6">GID Technologies · Lagos, Nigeria</p>
 
           <h1
             id="home-title"
-            className="max-w-4xl text-balance text-4xl font-semibold tracking-[-0.05em] text-white sm:text-5xl md:text-6xl lg:text-[4rem] lg:leading-[1.07]"
+            className="ember-title max-w-4xl text-4xl font-semibold leading-[1.1] sm:text-5xl md:text-6xl lg:text-[4rem] lg:leading-[1.07]"
           >
-            Professional websites and software for growing businesses.
+            Professional websites and software for{" "}
+            <span className="ember-accent">growing businesses.</span>
           </h1>
 
-          <p className="mt-6 max-w-xl text-base leading-8 text-neutral-400 md:text-lg">
+          <p className="ember-copy mt-6 max-w-xl text-base leading-8 md:text-lg">
             We help businesses present their services clearly, make customer
             enquiries easier and improve daily work with practical digital
             solutions.
@@ -92,41 +97,46 @@ function ProductionHero() {
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             <Link
               href="/solutions"
-              className="inline-flex items-center justify-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-semibold text-black transition hover:bg-neutral-200"
+              className="ember-button ember-button-primary"
             >
               Explore services
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              <Arrow />
             </Link>
 
             <Link
               href="/contact?service=consultation#contact-form"
-              className="inline-flex items-center justify-center gap-2 rounded-full border border-white/15 bg-white/[0.03] px-6 py-3 text-sm font-semibold text-white transition hover:bg-white/[0.08]"
+              className="ember-button ember-button-secondary"
             >
               Discuss a project
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              <Arrow />
             </Link>
           </div>
 
-          <div className="mt-8 flex flex-wrap gap-x-6 gap-y-2 border-t border-white/10 pt-5 text-xs text-neutral-500">
+          <div className="ember-muted mt-9 flex flex-wrap gap-x-6 gap-y-3 border-t border-white/10 pt-5 text-xs">
             <span>Registered company · RC 9595315</span>
+
             <span>Live product · StatBet</span>
           </div>
         </div>
 
-        <div className="relative animate-fade-up">
-          <div className="premium-border glass overflow-hidden rounded-[1.75rem] p-4 sm:p-5">
+        <div className="relative min-w-0">
+          <div className="ember-panel ember-proof-panel overflow-hidden p-4 sm:p-5">
             <div className="mb-4 flex items-center justify-between gap-4 border-b border-white/10 pb-4">
               <div>
-                <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-neutral-500">
+                <p className="ember-muted text-[10px] font-semibold uppercase tracking-[0.22em]">
                   Work from our team
                 </p>
 
-                <p className="mt-2 text-base font-semibold text-white">
+                <p className="mt-2 text-base font-semibold">
                   StatBet · Football Intelligence
                 </p>
               </div>
 
-              <span className="rounded-full border border-white/15 px-3 py-1 text-[10px] font-medium uppercase tracking-wider text-neutral-300">
+              <span className="inline-flex shrink-0 items-center gap-2 rounded-full border border-emerald-400/20 bg-emerald-400/5 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-wider text-emerald-300">
+                <span
+                  className="h-1.5 w-1.5 rounded-full bg-emerald-400"
+                  aria-hidden="true"
+                />
                 Live
               </span>
             </div>
@@ -142,7 +152,7 @@ function ProductionHero() {
             </div>
 
             <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
-              <p className="text-xs text-neutral-500">
+              <p className="ember-muted text-xs">
                 Explore a working digital product.
               </p>
 
@@ -150,12 +160,17 @@ function ProductionHero() {
                 href="https://statbet.gidtechnologies.com/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 text-xs font-semibold text-white transition hover:text-neutral-300"
+                className="ember-link"
               >
                 Visit StatBet
-                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                <Arrow />
               </a>
             </div>
+          </div>
+
+          <div className="ember-muted mt-4 flex items-center justify-end gap-3 text-[10px] font-medium uppercase tracking-[0.18em]">
+            <span className="h-px w-8 bg-[#FD684A]/60" aria-hidden="true" />
+            Built by GID Technologies
           </div>
         </div>
       </div>
@@ -165,126 +180,170 @@ function ProductionHero() {
 
 export default function Home() {
   return (
-    <main>
+    <main className="gid-ember-home">
       <ProductionHero />
 
       {/* COMMERCIAL SERVICES */}
+
       <section
         id="solutions"
         aria-labelledby="home-services-title"
-        className="section-shell px-5 py-14 md:px-8 md:py-16"
+        className="ember-section border-t border-white/10 px-5 py-16 md:px-8 md:py-24"
       >
         <div className="mx-auto max-w-7xl">
-          <div className="mb-7 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+          <div className="mb-9 flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
             <div>
-              <p className="mb-3 text-xs font-semibold uppercase tracking-[0.24em] text-neutral-500">
-                What we do
-              </p>
+              <p className="ember-kicker mb-4">What we do</p>
 
               <h2
                 id="home-services-title"
-                className="max-w-2xl text-balance text-3xl font-semibold tracking-[-0.04em] text-white md:text-4xl"
+                className="ember-title max-w-2xl text-3xl font-semibold md:text-4xl"
               >
                 Digital solutions for real business needs.
               </h2>
             </div>
 
-            <Link
-              href="/solutions"
-              className="inline-flex shrink-0 items-center gap-2 text-sm font-semibold text-white transition hover:text-neutral-300"
-            >
+            <Link href="/solutions" className="ember-link shrink-0">
               View all services
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              <Arrow />
             </Link>
           </div>
 
-          <div className="grid gap-4 lg:grid-cols-[1.15fr_0.85fr]">
+          <div className="grid gap-5 lg:grid-cols-[1.15fr_0.85fr]">
             {/* PRIMARY COMMERCIAL SERVICE */}
-            <article className="premium-border glass flex flex-col justify-between overflow-hidden rounded-[1.75rem] p-6 md:p-8">
+
+            <article className="ember-panel ember-service-card flex flex-col justify-between overflow-hidden p-6 md:p-9">
               <div>
                 <div className="flex items-start justify-between gap-4">
-                  <span className="flex h-12 w-12 items-center justify-center rounded-2xl border border-white/10 bg-white/[0.05]">
-                    <Globe2 className="h-6 w-6 text-white" aria-hidden="true" />
+                  <span className="ember-icon">
+                    <Globe2 className="h-6 w-6" aria-hidden="true" />
                   </span>
 
-                  <span className="text-xs font-medium tracking-[0.2em] text-neutral-500">
+                  <span className="ember-muted text-right text-xs font-medium tracking-[0.16em]">
                     01 / DIGITAL PRESENCE
                   </span>
                 </div>
 
-                <h3 className="mt-7 max-w-md text-2xl font-semibold tracking-[-0.035em] text-white md:text-3xl">
-                  Business Websites & Digital Showrooms
+                <div className="relative my-8 overflow-hidden rounded-2xl border border-white/10 bg-[#0D1424] px-5 py-8 sm:px-8">
+                  <div
+                    className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(253,104,74,0.14),transparent_65%)]"
+                    aria-hidden="true"
+                  />
+
+                  <div
+                    className="relative mx-auto max-w-[340px] rounded-xl border border-[#FF947B]/25 bg-[#202B40] p-3 shadow-2xl"
+                    aria-hidden="true"
+                  >
+                    <div className="mb-3 flex items-center gap-1.5 border-b border-white/10 pb-3">
+                      <span className="h-2 w-2 rounded-full bg-[#FD684A]" />
+                      <span className="h-2 w-2 rounded-full bg-white/20" />
+                      <span className="h-2 w-2 rounded-full bg-white/20" />
+                    </div>
+
+                    <div className="grid grid-cols-[1.2fr_0.8fr] gap-4">
+                      <div className="space-y-3 py-3">
+                        <div className="h-2 w-4/5 rounded-full bg-[#F2EEE5]" />
+                        <div className="h-2 w-3/5 rounded-full bg-[#F2EEE5]/80" />
+                        <div className="h-1 w-full rounded-full bg-white/20" />
+                        <div className="h-1 w-3/4 rounded-full bg-white/20" />
+                        <div className="h-5 w-20 rounded-full bg-[#FD684A]" />
+                      </div>
+
+                      <div className="relative min-h-[96px] overflow-hidden rounded-lg border border-white/10 bg-[#131B2E]">
+                        <div className="absolute inset-5 rotate-[-25deg] rounded-[35%] border-[5px] border-[#FD684A]/60" />
+                        <div className="absolute inset-7 rotate-[25deg] rounded-full border border-[#FF947B]/50" />
+                      </div>
+                    </div>
+
+                    <div className="mt-3 grid grid-cols-3 gap-2">
+                      {[1, 2, 3].map((item) => (
+                        <div
+                          key={item}
+                          className="rounded-md border border-white/10 bg-[#131B2E] p-2"
+                        >
+                          <div className="mb-2 h-3 w-3 rounded bg-[#FD684A]/50" />
+                          <div className="h-1 w-full rounded-full bg-white/20" />
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  <p className="ember-muted relative mt-5 text-center text-[10px] font-medium uppercase tracking-[0.16em]">
+                    Digital presence · Design concept
+                  </p>
+                </div>
+
+                <h3 className="ember-title max-w-lg text-2xl font-semibold md:text-3xl">
+                  Business Websites &amp; Digital Showrooms
                 </h3>
 
-                <p className="mt-3 max-w-lg text-sm leading-7 text-neutral-400 md:text-base">
+                <p className="ember-copy mt-4 max-w-lg text-sm leading-7 md:text-base">
                   Give your business a professional online home where customers
                   can understand what you offer and get in touch.
                 </p>
               </div>
 
-              <div className="mt-8 grid gap-2 sm:grid-cols-3">
-                {websiteEssentials.map((item) => (
-                  <div
-                    key={item}
-                    className="flex items-start gap-2 rounded-xl border border-white/10 bg-black/30 p-3 text-xs leading-5 text-neutral-300"
-                  >
-                    <CheckCircle2
-                      className="mt-0.5 h-3.5 w-3.5 shrink-0 text-neutral-300"
-                      aria-hidden="true"
-                    />
-                    <span>{item}</span>
-                  </div>
-                ))}
-              </div>
+              <div>
+                <div className="mt-7 grid gap-2 sm:grid-cols-3">
+                  {websiteEssentials.map((item) => (
+                    <div
+                      key={item}
+                      className="ember-copy flex items-start gap-2 rounded-xl border border-white/10 bg-black/20 p-3 text-xs leading-5"
+                    >
+                      <CheckCircle2
+                        className="ember-accent mt-0.5 h-4 w-4 shrink-0"
+                        aria-hidden="true"
+                      />
 
-              <Link
-                href="/contact?service=business-website#contact-form"
-                className="mt-7 inline-flex w-fit items-center gap-2 rounded-full border border-white/15 px-5 py-3 text-sm font-semibold text-white transition hover:bg-white/[0.08]"
-              >
-                Discuss a business website
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </Link>
+                      <span>{item}</span>
+                    </div>
+                  ))}
+                </div>
+
+                <Link
+                  href="/contact?service=business-website#contact-form"
+                  className="ember-button ember-button-primary mt-7 w-fit"
+                >
+                  Discuss a business website
+                  <Arrow />
+                </Link>
+              </div>
             </article>
 
             {/* SECONDARY SERVICES */}
-            <div className="grid gap-4">
+
+            <div className="grid gap-5">
               {otherServices.map((service) => {
                 const Icon = service.icon;
 
                 return (
                   <article
                     key={service.number}
-                    className="glass flex flex-col justify-between rounded-[1.75rem] p-6 md:p-7"
+                    className="ember-panel ember-service-card flex flex-col justify-between p-6 md:p-8"
                   >
                     <div className="flex items-start justify-between gap-3">
-                      <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-white/[0.04]">
-                        <Icon
-                          className="h-5 w-5 text-white"
-                          aria-hidden="true"
-                        />
+                      <span className="ember-icon">
+                        <Icon className="h-6 w-6" aria-hidden="true" />
                       </span>
 
-                      <span className="text-xs font-medium tracking-[0.2em] text-neutral-600">
+                      <span className="ember-muted text-xs font-medium tracking-[0.2em]">
                         {service.number}
                       </span>
                     </div>
 
-                    <div className="mt-4">
-                      <h3 className="text-xl font-semibold tracking-tight text-white">
+                    <div className="mt-6">
+                      <h3 className="ember-title text-xl font-semibold md:text-2xl">
                         {service.title}
                       </h3>
 
-                      <p className="mt-2 max-w-md text-sm leading-6 text-neutral-400">
+                      <p className="ember-copy mt-3 max-w-md text-sm leading-7">
                         {service.description}
                       </p>
                     </div>
 
-                    <Link
-                      href={service.href}
-                      className="mt-5 inline-flex w-fit items-center gap-2 text-sm font-semibold text-white transition hover:text-neutral-300"
-                    >
+                    <Link href={service.href} className="ember-link mt-6 w-fit">
                       Explore service
-                      <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                      <Arrow />
                     </Link>
                   </article>
                 );
@@ -295,57 +354,56 @@ export default function Home() {
       </section>
 
       {/* GENUINE PRODUCT EVIDENCE */}
+
       <section
         id="work"
         aria-labelledby="home-work-title"
-        className="section-shell px-5 py-12 md:px-8 md:py-16"
+        className="ember-section ember-section-alt border-y border-white/10 px-5 py-16 md:px-8 md:py-24"
       >
-        <div className="mx-auto grid max-w-7xl overflow-hidden rounded-[1.75rem] border border-white/10 bg-white/[0.025] lg:grid-cols-[0.9fr_1.1fr]">
-          <div className="flex flex-col justify-center p-7 md:p-10">
-            <p className="text-xs font-semibold uppercase tracking-[0.24em] text-neutral-500">
-              Proof of work
-            </p>
+        <div className="ember-panel mx-auto grid max-w-7xl overflow-hidden lg:grid-cols-[0.9fr_1.1fr]">
+          <div className="flex min-w-0 flex-col justify-center p-7 md:p-10">
+            <p className="ember-kicker">Proof of work</p>
 
             <h2
               id="home-work-title"
-              className="mt-4 text-balance text-3xl font-semibold tracking-[-0.04em] text-white md:text-4xl"
+              className="ember-title mt-5 text-3xl font-semibold md:text-4xl"
             >
               Built, launched and available to explore.
             </h2>
 
-            <p className="mt-4 max-w-md text-sm leading-7 text-neutral-400 md:text-base">
+            <p className="ember-copy mt-5 max-w-md text-sm leading-7 md:text-base">
               StatBet is a live football-intelligence platform built by GID
               Technologies. Explore the product or see how we present our work.
             </p>
 
-            <div className="mt-7 flex flex-wrap gap-3">
+            <div className="mt-8 flex flex-wrap gap-3">
               <a
                 href="https://statbet.gidtechnologies.com/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 rounded-full bg-white px-5 py-3 text-sm font-semibold text-black transition hover:bg-neutral-200"
+                className="ember-button ember-button-primary"
               >
                 Explore StatBet
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                <Arrow />
               </a>
 
               <Link
                 href="/statbet"
-                className="inline-flex items-center justify-center gap-2 rounded-full border border-white/15 px-5 py-3 text-sm font-semibold text-white transition hover:bg-white/[0.08]"
+                className="ember-button ember-button-secondary"
               >
                 Our work
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                <Arrow />
               </Link>
             </div>
           </div>
 
-          <div className="flex flex-col justify-center border-t border-white/10 bg-black/40 p-4 sm:p-6 lg:border-l lg:border-t-0">
-            <div className="mb-3 flex items-center justify-between gap-3">
-              <span className="text-xs font-medium text-neutral-300">
+          <div className="flex min-w-0 flex-col justify-center border-t border-white/10 bg-[#0D1424] p-4 sm:p-6 lg:border-l lg:border-t-0">
+            <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+              <span className="ember-copy text-xs font-medium">
                 StatBet · Performance Tracking
               </span>
 
-              <span className="text-[10px] font-medium uppercase tracking-[0.15em] text-neutral-500">
+              <span className="ember-muted text-[10px] font-medium uppercase tracking-[0.15em]">
                 Product screenshot
               </span>
             </div>
@@ -362,21 +420,20 @@ export default function Home() {
         </div>
       </section>
 
-      {/* COMPACT DELIVERY PROCESS */}
+      {/* DELIVERY PROCESS */}
+
       <section
         aria-labelledby="home-process-title"
-        className="section-shell px-5 py-12 md:px-8 md:py-14"
+        className="ember-section px-5 py-16 md:px-8 md:py-20"
       >
         <div className="mx-auto max-w-7xl">
-          <div className="flex flex-col justify-between gap-3 border-b border-white/10 pb-6 md:flex-row md:items-end">
+          <div className="flex flex-col justify-between gap-5 border-b border-white/10 pb-7 md:flex-row md:items-end">
             <div>
-              <p className="mb-3 text-xs font-semibold uppercase tracking-[0.24em] text-neutral-500">
-                Working with GID
-              </p>
+              <p className="ember-kicker mb-4">Working with GID</p>
 
               <h2
                 id="home-process-title"
-                className="text-2xl font-semibold tracking-[-0.03em] text-white md:text-3xl"
+                className="ember-title text-2xl font-semibold md:text-3xl"
               >
                 A straightforward way to get started.
               </h2>
@@ -384,51 +441,55 @@ export default function Home() {
 
             <Link
               href="/contact?service=consultation#contact-form"
-              className="inline-flex w-fit items-center gap-2 text-sm font-semibold text-white transition hover:text-neutral-300"
+              className="ember-link w-fit"
             >
               Start a conversation
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              <Arrow />
             </Link>
           </div>
 
-          <div className="grid gap-4 pt-6 md:grid-cols-3 md:gap-6">
+          <div className="grid gap-5 pt-7 md:grid-cols-3">
             {process.map((item) => (
-              <div key={item.step} className="flex items-start gap-4">
-                <span className="text-sm font-semibold text-neutral-500">
+              <article
+                key={item.step}
+                className="ember-panel flex items-start gap-4 p-6"
+              >
+                <span className="ember-accent text-sm font-semibold">
                   {item.step}
                 </span>
 
                 <div>
-                  <h3 className="text-base font-semibold text-white">
-                    {item.title}
-                  </h3>
+                  <h3 className="text-lg font-semibold">{item.title}</h3>
 
-                  <p className="mt-1 text-sm leading-6 text-neutral-400">
+                  <p className="ember-copy mt-2 text-sm leading-6">
                     {item.detail}
                   </p>
                 </div>
-              </div>
+              </article>
             ))}
           </div>
         </div>
       </section>
 
       {/* FINAL COMMERCIAL CTA */}
+
       <section
         id="contact"
         aria-labelledby="home-contact-title"
-        className="section-shell px-5 pb-20 pt-8 md:px-8 md:pb-24"
+        className="ember-section px-5 pb-20 pt-4 md:px-8 md:pb-24"
       >
-        <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-6 rounded-[1.75rem] border border-white/15 bg-white/[0.045] p-7 md:p-10 lg:flex-row lg:items-center">
+        <div className="ember-cta mx-auto flex max-w-7xl flex-col items-start justify-between gap-7 p-7 md:p-10 lg:flex-row lg:items-center">
           <div>
+            <p className="ember-kicker mb-4">Build with GID</p>
+
             <h2
               id="home-contact-title"
-              className="text-balance text-2xl font-semibold tracking-[-0.035em] text-white md:text-3xl"
+              className="ember-title text-2xl font-semibold md:text-3xl"
             >
               Have a project in mind?
             </h2>
 
-            <p className="mt-3 max-w-lg text-sm leading-7 text-neutral-400">
+            <p className="ember-copy mt-4 max-w-lg text-sm leading-7">
               Tell us what you need. We&apos;ll discuss the right scope and next
               steps with you.
             </p>
@@ -436,10 +497,10 @@ export default function Home() {
 
           <Link
             href="/contact?service=consultation#contact-form"
-            className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-white px-6 py-3.5 text-sm font-semibold text-black transition hover:bg-neutral-200"
+            className="ember-button ember-button-primary shrink-0"
           >
             Discuss your project
-            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            <Arrow />
           </Link>
         </div>
       </section>

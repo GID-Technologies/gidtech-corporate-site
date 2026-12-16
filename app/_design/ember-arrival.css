@@ -1,0 +1,275 @@
+@import "./tokens.css";
+
+/*
+ * GID Technologies
+ * Release 01 - Ember Arrival
+ *
+ * Homepage-only production identity.
+ */
+
+.gid-ember-home {
+  position: relative;
+  isolation: isolate;
+  min-width: 0;
+  color: var(--gid-color-pearl);
+  background: var(--gid-color-ink);
+}
+
+.gid-ember-home .ember-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background:
+    radial-gradient(
+      ellipse at 85% 28%,
+      rgba(253, 104, 74, 0.13),
+      transparent 42%
+    ),
+    linear-gradient(
+      155deg,
+      var(--gid-color-ink-deep),
+      var(--gid-color-ink) 65%,
+      var(--gid-color-ink-deep)
+    );
+}
+
+.gid-ember-home .ember-flight-field {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: url("/visuals/gid-signature-field.svg");
+  background-position: center right;
+  background-size: cover;
+  background-repeat: no-repeat;
+  opacity: 0.8;
+}
+
+.gid-ember-home .ember-atmosphere {
+  position: absolute;
+  top: 8%;
+  right: -8%;
+  z-index: -2;
+  width: min(65vw, 850px);
+  aspect-ratio: 1;
+  pointer-events: none;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(253, 104, 74, 0.1), transparent 68%);
+  animation: emberBreathing 14s ease-in-out infinite;
+}
+
+.gid-ember-home .ember-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--gid-color-coral-light);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+.gid-ember-home .ember-kicker::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--gid-color-coral);
+  box-shadow: 0 0 14px rgba(253, 104, 74, 0.4);
+}
+
+.gid-ember-home .ember-title {
+  color: var(--gid-color-pearl);
+  letter-spacing: -0.05em;
+  text-wrap: balance;
+}
+
+.gid-ember-home .ember-copy {
+  color: var(--gid-color-text-secondary);
+}
+
+.gid-ember-home .ember-muted {
+  color: var(--gid-color-text-muted);
+}
+
+.gid-ember-home .ember-accent {
+  color: var(--gid-color-coral-light);
+}
+
+.gid-ember-home .ember-panel {
+  min-width: 0;
+  border: 1px solid var(--gid-color-border);
+  border-radius: var(--gid-radius-panel);
+  background: linear-gradient(
+    145deg,
+    var(--gid-color-surface),
+    var(--gid-color-ink)
+  );
+  box-shadow: var(--gid-shadow-soft);
+}
+
+.gid-ember-home .ember-proof-panel {
+  border-color: var(--gid-color-border-accent);
+  box-shadow:
+    var(--gid-shadow-panel),
+    0 0 55px rgba(253, 104, 74, 0.05);
+}
+
+.gid-ember-home .ember-service-card {
+  transition:
+    transform 280ms var(--gid-ease-standard),
+    border-color 280ms ease,
+    box-shadow 280ms ease;
+}
+
+.gid-ember-home .ember-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 48px;
+  height: 48px;
+  border: 1px solid var(--gid-color-border-accent);
+  border-radius: 15px;
+  color: var(--gid-color-coral-light);
+  background: var(--gid-color-accent-soft);
+}
+
+.gid-ember-home .ember-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 48px;
+  padding: 0.85rem 1.5rem;
+  border: 1px solid transparent;
+  border-radius: 9999px;
+  font-size: 0.875rem;
+  font-weight: 700;
+  line-height: 1.4;
+  text-align: center;
+  text-decoration: none;
+  transition:
+    transform 220ms var(--gid-ease-standard),
+    background-color 220ms ease,
+    border-color 220ms ease;
+}
+
+.gid-ember-home .ember-button-primary {
+  color: var(--gid-color-ink);
+  background: var(--gid-color-coral);
+  box-shadow: var(--gid-shadow-accent);
+}
+
+.gid-ember-home .ember-button-primary:hover {
+  background: var(--gid-color-coral-light);
+}
+
+.gid-ember-home .ember-button-secondary {
+  color: var(--gid-color-pearl);
+  background: rgba(242, 238, 229, 0.035);
+  border-color: var(--gid-color-border-strong);
+}
+
+.gid-ember-home .ember-button-secondary:hover {
+  background: var(--gid-color-glass);
+  border-color: var(--gid-color-border-accent);
+}
+
+.gid-ember-home .ember-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--gid-color-coral-light);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.gid-ember-home .ember-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.gid-ember-home .ember-section {
+  position: relative;
+  scroll-margin-top: 100px;
+}
+
+.gid-ember-home .ember-section-alt {
+  background: var(--gid-color-ink-deep);
+}
+
+.gid-ember-home .ember-cta {
+  background:
+    radial-gradient(
+      ellipse at 100% 0%,
+      rgba(253, 104, 74, 0.15),
+      transparent 60%
+    ),
+    var(--gid-color-surface);
+  border: 1px solid var(--gid-color-border-accent);
+  border-radius: var(--gid-radius-panel);
+}
+
+.gid-ember-home :is(a, button):focus-visible {
+  outline: 2px solid var(--gid-color-coral-light);
+  outline-offset: 5px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .gid-ember-home .ember-service-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--gid-color-border-accent);
+    box-shadow: var(--gid-shadow-panel);
+  }
+
+  .gid-ember-home .ember-button:hover {
+    transform: translateY(-2px);
+  }
+}
+
+@keyframes emberBreathing {
+  0%,
+  100% {
+    opacity: 0.7;
+  }
+
+  50% {
+    opacity: 1;
+  }
+}
+
+@media (max-width: 767px) {
+  .gid-ember-home .ember-flight-field {
+    background-position: 75% center;
+    opacity: 0.35;
+  }
+
+  .gid-ember-home .ember-atmosphere {
+    animation: none;
+    width: 100vw;
+    opacity: 0.6;
+  }
+
+  .gid-ember-home .ember-panel {
+    box-shadow: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gid-ember-home,
+  .gid-ember-home *,
+  .gid-ember-home *::before,
+  .gid-ember-home *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+
+  .gid-ember-home .ember-service-card:hover,
+  .gid-ember-home .ember-button:hover {
+    transform: none;
+  }
+}
