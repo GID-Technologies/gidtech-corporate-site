@@ -7,7 +7,10 @@
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
-    "generate:graduation-qr": "node scripts/generate-graduation-qr.mjs"
+    "generate:graduation-qr": "node scripts/generate-graduation-qr.mjs",
+    "gid:status": "node scripts/gid-release.mjs status",
+    "gid:sync": "node scripts/gid-release.mjs sync",
+    "gid:verify": "node scripts/gid-release.mjs verify"
   },
   "dependencies": {
     "lucide-react": "^1.21.0",
