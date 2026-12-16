@@ -1,0 +1,396 @@
+@import "./tokens.css";
+
+/*
+ * GID Technologies
+ * Release 03.01 — Unified Navigation and Footer
+ *
+ * Scoped production chrome.
+ * Existing navigation behaviour remains unchanged.
+ */
+
+/* ========================================
+   SHARED CHROME FOUNDATION
+   ======================================== */
+
+.gid-ember-header,
+.gid-ember-footer {
+  color: var(--gid-color-text);
+  color-scheme: dark;
+}
+
+.gid-ember-header a,
+.gid-ember-header button,
+.gid-ember-footer a {
+  transition:
+    color var(--gid-motion-fast) var(--gid-ease-standard),
+    background-color var(--gid-motion-fast) var(--gid-ease-standard),
+    border-color var(--gid-motion-fast) var(--gid-ease-standard),
+    box-shadow var(--gid-motion-fast) var(--gid-ease-standard);
+}
+
+.gid-ember-header a:focus-visible,
+.gid-ember-header button:focus-visible,
+.gid-ember-footer a:focus-visible {
+  outline: 2px solid var(--gid-color-focus);
+  outline-offset: 4px;
+}
+
+/* ========================================
+   HEADER
+   ======================================== */
+
+.gid-ember-header header {
+  background:
+    linear-gradient(
+      110deg,
+      rgba(19, 27, 46, 0.98),
+      rgba(13, 20, 36, 0.98)
+    );
+
+  border-bottom-color: var(--gid-color-border);
+
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.14);
+}
+
+/* Official logo container */
+
+.gid-ember-header header a[href="/"] > div:first-child {
+  background-color: var(--gid-color-glass-soft);
+  border-color: var(--gid-color-border-strong);
+}
+
+.gid-ember-header header a[href="/"] p:first-child {
+  color: var(--gid-color-pearl);
+}
+
+.gid-ember-header header a[href="/"] p:last-child {
+  color: var(--gid-color-text-muted);
+}
+
+/* Desktop navigation capsule */
+
+.gid-ember-header nav[aria-label="Primary navigation"] {
+  background-color: var(--gid-color-glass-soft);
+  border-color: var(--gid-color-border);
+}
+
+/* Desktop and mobile navigation text */
+
+.gid-ember-header .text-neutral-300,
+.gid-ember-header .text-neutral-200 {
+  color: var(--gid-color-text-secondary);
+}
+
+.gid-ember-header .text-neutral-400,
+.gid-ember-header .text-neutral-500,
+.gid-ember-header .text-neutral-600 {
+  color: var(--gid-color-text-muted);
+}
+
+.gid-ember-header .text-white {
+  color: var(--gid-color-pearl);
+}
+
+/* Active navigation and project CTA */
+
+.gid-ember-header a.bg-white,
+.gid-ember-header button.bg-white {
+  color: var(--gid-color-text-on-accent);
+  background-color: var(--gid-color-coral);
+  border-color: var(--gid-color-coral);
+}
+
+.gid-ember-header a.bg-white:hover,
+.gid-ember-header button.bg-white:hover {
+  color: var(--gid-color-text-on-accent);
+  background-color: var(--gid-color-coral-light);
+  border-color: var(--gid-color-coral-light);
+}
+
+/* Non-active desktop navigation */
+
+.gid-ember-header
+  nav[aria-label="Primary navigation"]
+  > a:not(.bg-white):hover,
+
+.gid-ember-header
+  nav[aria-label="Primary navigation"]
+  > div
+  > button:not(.bg-white):hover {
+  color: var(--gid-color-pearl);
+  background-color: var(--gid-color-accent-soft);
+}
+
+/* Main project CTA */
+
+.gid-ember-header
+  header
+  a[href="/contact?service=consultation"] {
+  min-height: 36px;
+  box-shadow: var(--gid-shadow-accent);
+}
+
+/* ========================================
+   DESKTOP DROPDOWN
+   ======================================== */
+
+.gid-ember-header
+  nav[aria-label="Primary navigation"]
+  > div.absolute
+  > div {
+  background: var(--gid-gradient-panel);
+  border-color: var(--gid-color-border-strong);
+  box-shadow: var(--gid-shadow-floating);
+}
+
+/* Individual dropdown destinations */
+
+.gid-ember-header
+  nav[aria-label="Primary navigation"]
+  > div.absolute
+  a.group:hover {
+  background-color: var(--gid-color-accent-soft);
+  border-color: var(--gid-color-border-accent);
+}
+
+.gid-ember-header
+  nav[aria-label="Primary navigation"]
+  > div.absolute
+  a.group:hover
+  p:first-child {
+  color: var(--gid-color-coral-light);
+}
+
+.gid-ember-header
+  nav[aria-label="Primary navigation"]
+  > div.absolute
+  a.group:hover
+  p:last-child {
+  color: var(--gid-color-text-secondary);
+}
+
+/* Dropdown overview action */
+
+.gid-ember-header
+  nav[aria-label="Primary navigation"]
+  > div.absolute
+  > div
+  > a {
+  color: var(--gid-color-coral-light);
+  background-color: var(--gid-color-accent-soft);
+  border-color: var(--gid-color-border-accent);
+}
+
+.gid-ember-header
+  nav[aria-label="Primary navigation"]
+  > div.absolute
+  > div
+  > a:hover {
+  background-color: rgba(253, 104, 74, 0.17);
+}
+
+/* ========================================
+   MOBILE NAVIGATION
+   ======================================== */
+
+.gid-ember-header
+  button[aria-controls="mobile-navigation"] {
+  background-color: var(--gid-color-glass-soft);
+  border-color: var(--gid-color-border-strong);
+  color: var(--gid-color-pearl);
+}
+
+.gid-ember-header
+  button[aria-controls="mobile-navigation"]:hover {
+  border-color: var(--gid-color-border-accent);
+  background-color: var(--gid-color-accent-soft);
+}
+
+.gid-ember-header
+  button[aria-controls="mobile-navigation"][aria-expanded="true"] {
+  color: var(--gid-color-coral-light);
+  border-color: var(--gid-color-border-accent);
+}
+
+/* Mobile overlay */
+
+.gid-ember-header
+  [role="dialog"][aria-label="Mobile navigation"]
+  > button {
+  background-color: rgba(6, 10, 18, 0.84);
+}
+
+/* Mobile menu panel */
+
+.gid-ember-header #mobile-navigation {
+  background: var(--gid-gradient-background);
+  border-color: var(--gid-color-border);
+  box-shadow: var(--gid-shadow-floating);
+}
+
+.gid-ember-header
+  #mobile-navigation
+  [id^="mobile-group-"] {
+  background-color: var(--gid-color-ink-deep);
+  border-color: var(--gid-color-border);
+}
+
+.gid-ember-header
+  #mobile-navigation
+  [id^="mobile-group-"]
+  > a {
+  color: var(--gid-color-coral-light);
+  background-color: var(--gid-color-accent-soft);
+}
+
+.gid-ember-header
+  #mobile-navigation
+  [id^="mobile-group-"]
+  a:hover {
+  background-color: var(--gid-color-accent-soft);
+}
+
+.gid-ember-header
+  #mobile-navigation
+  a[href="/contact?service=consultation"] {
+  min-height: 46px;
+  box-shadow: var(--gid-shadow-accent);
+}
+
+/* ========================================
+   FOOTER
+   ======================================== */
+
+.gid-ember-footer footer {
+  position: relative;
+  isolation: isolate;
+
+  color: var(--gid-color-text-secondary);
+
+  background:
+    radial-gradient(
+      ellipse at 100% 0%,
+      rgba(253, 104, 74, 0.065),
+      transparent 48%
+    ),
+    linear-gradient(
+      180deg,
+      var(--gid-color-ink-deep),
+      #090f1b
+    );
+
+  border-top-color: var(--gid-color-border);
+}
+
+/* Signature accent line */
+
+.gid-ember-footer footer::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 1px;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(253, 104, 74, 0.48),
+    transparent
+  );
+
+  pointer-events: none;
+}
+
+/* Footer identity */
+
+.gid-ember-footer .text-white {
+  color: var(--gid-color-pearl);
+}
+
+.gid-ember-footer .text-neutral-400 {
+  color: var(--gid-color-text-secondary);
+}
+
+.gid-ember-footer .text-neutral-500,
+.gid-ember-footer .text-neutral-600 {
+  color: var(--gid-color-text-muted);
+}
+
+/* Footer section headings */
+
+.gid-ember-footer p.uppercase {
+  color: var(--gid-color-coral-light);
+}
+
+/* Footer icons */
+
+.gid-ember-footer svg {
+  color: var(--gid-color-coral-light);
+}
+
+/* Footer links */
+
+.gid-ember-footer a:not(.bg-white):hover {
+  color: var(--gid-color-coral-light);
+}
+
+.gid-ember-footer a[href^="mailto:"] {
+  color: var(--gid-color-pearl);
+  overflow-wrap: anywhere;
+}
+
+.gid-ember-footer a[href^="mailto:"]:hover {
+  color: var(--gid-color-coral-light);
+}
+
+/* Footer project CTA */
+
+.gid-ember-footer a.bg-white {
+  color: var(--gid-color-text-on-accent);
+  background-color: var(--gid-color-coral);
+  box-shadow: var(--gid-shadow-accent);
+}
+
+.gid-ember-footer a.bg-white:hover {
+  color: var(--gid-color-text-on-accent);
+  background-color: var(--gid-color-coral-light);
+}
+
+/* ========================================
+   RESPONSIVE REFINEMENTS
+   ======================================== */
+
+@media (max-width: 767px) {
+  .gid-ember-header header {
+    background: var(--gid-color-ink-deep);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+
+  .gid-ember-footer footer {
+    padding-top: 3rem;
+    padding-bottom: 2rem;
+  }
+
+  .gid-ember-footer footer > div > div.grid {
+    gap: 2rem;
+  }
+}
+
+/* ========================================
+   REDUCED MOTION
+   ======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .gid-ember-header *,
+  .gid-ember-header *::before,
+  .gid-ember-header *::after,
+  .gid-ember-footer *,
+  .gid-ember-footer *::before,
+  .gid-ember-footer *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
