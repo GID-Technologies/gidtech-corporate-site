@@ -10,6 +10,8 @@ import {
   ShieldCheck,
 } from "lucide-react";
 
+import "../_design/ember-arrival.css";
+
 export const metadata: Metadata = {
   title: "About GID Technologies",
   description:
@@ -54,17 +56,17 @@ const workingPrinciples = [
 
 export default function AboutPage() {
   return (
-    <main className="min-h-screen bg-black text-white">
+    <main className="gid-ember-home min-h-screen">
       {/* COMPANY INTRODUCTION */}
       <section
         aria-labelledby="about-title"
-        className="section-shell relative overflow-hidden px-5 pb-12 pt-32 md:px-8 md:pb-16 md:pt-40"
+        className="ember-hero ember-section relative overflow-hidden px-5 pb-12 pt-32 md:px-8 md:pb-16 md:pt-40"
       >
-        <div className="pointer-events-none absolute left-1/2 top-0 -z-10 h-[480px] w-[680px] -translate-x-1/2 rounded-full bg-white/[0.035] blur-3xl" />
+        <div className="ember-flight-field" aria-hidden="true" />
 
         <div className="mx-auto grid max-w-7xl items-center gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-14">
           <div>
-            <p className="mb-5 text-xs font-semibold uppercase tracking-[0.25em] text-neutral-500">
+            <p className="mb-5 text-xs font-semibold uppercase tracking-[0.25em] ember-kicker">
               About GID Technologies
             </p>
 
@@ -75,13 +77,13 @@ export default function AboutPage() {
               Building technology that works beyond the idea.
             </h1>
 
-            <p className="mt-6 max-w-xl text-base leading-8 text-neutral-400 md:text-lg">
+            <p className="mt-6 max-w-xl text-base leading-8 ember-copy md:text-lg">
               GID Technologies is a technology company based in Lagos, Nigeria.
               We build digital products, business websites and practical
               software solutions for businesses and organisations.
             </p>
 
-            <p className="mt-4 max-w-xl text-sm leading-7 text-neutral-300 md:text-base">
+            <p className="mt-4 max-w-xl text-sm leading-7 ember-copy md:text-base">
               Our focus is straightforward: understand the need, build useful
               solutions and deliver work that can be put to use.
             </p>
@@ -89,7 +91,7 @@ export default function AboutPage() {
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <Link
                 href="/solutions"
-                className="inline-flex items-center justify-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-semibold text-black transition hover:bg-neutral-200"
+                className="ember-button ember-button-primary "
               >
                 Explore Our Services
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -97,7 +99,7 @@ export default function AboutPage() {
 
               <Link
                 href="/contact?service=consultation#contact-form"
-                className="inline-flex items-center justify-center gap-2 rounded-full border border-white/15 px-6 py-3 text-sm font-semibold text-white transition hover:bg-white/[0.08]"
+                className="ember-button ember-button-secondary"
               >
                 Contact GIDTech
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -106,7 +108,7 @@ export default function AboutPage() {
           </div>
 
           {/* OFFICIAL BRAND IDENTITY */}
-          <div className="overflow-hidden rounded-[1.75rem] border border-white/10 bg-white/[0.035] p-4 md:p-5">
+          <div className="ember-panel overflow-hidden rounded-[1.75rem] p-4 md:p-5">
             <div className="flex aspect-[5/4] items-center justify-center overflow-hidden rounded-2xl bg-white p-8">
               <Image
                 src="/brand/GID black.png"
@@ -124,10 +126,10 @@ export default function AboutPage() {
                 <p className="text-sm font-semibold text-white">
                   GID Technologies
                 </p>
-                <p className="mt-1 text-xs text-neutral-500">Lagos, Nigeria</p>
+                <p className="mt-1 text-xs ember-muted">Lagos, Nigeria</p>
               </div>
 
-              <span className="rounded-full border border-white/15 px-3 py-1.5 text-xs text-neutral-300">
+              <span className="rounded-full border border-white/15 px-3 py-1.5 text-xs ember-copy">
                 RC 9595315
               </span>
             </div>
@@ -138,11 +140,11 @@ export default function AboutPage() {
       {/* AREAS OF WORK */}
       <section
         aria-labelledby="expertise-title"
-        className="section-shell px-5 py-12 md:px-8 md:py-16"
+        className="ember-section px-5 py-12 md:px-8 md:py-16"
       >
         <div className="mx-auto max-w-7xl">
           <div className="mb-8">
-            <p className="mb-3 text-xs font-semibold uppercase tracking-[0.25em] text-neutral-500">
+            <p className="mb-3 text-xs font-semibold uppercase tracking-[0.25em] ember-kicker">
               What we do
             </p>
 
@@ -161,14 +163,14 @@ export default function AboutPage() {
               return (
                 <article
                   key={item.number}
-                  className="glass flex flex-col rounded-[1.75rem] p-6 md:p-8"
+                  className="ember-panel flex flex-col rounded-[1.75rem] p-6 md:p-8"
                 >
                   <div className="flex items-center justify-between">
                     <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-white/10 bg-white/[0.05]">
                       <Icon className="h-5 w-5 text-white" aria-hidden="true" />
                     </span>
 
-                    <span className="text-xs font-medium text-neutral-600">
+                    <span className="text-xs font-medium ember-muted">
                       {item.number}
                     </span>
                   </div>
@@ -177,13 +179,13 @@ export default function AboutPage() {
                     {item.title}
                   </h3>
 
-                  <p className="mt-3 flex-1 text-sm leading-7 text-neutral-400">
+                  <p className="mt-3 flex-1 text-sm leading-7 ember-copy">
                     {item.description}
                   </p>
 
                   <Link
                     href={item.href}
-                    className="mt-6 inline-flex w-fit items-center gap-2 text-sm font-semibold text-white transition hover:text-neutral-300"
+                    className="ember-link mt-6 w-fit"
                   >
                     Explore Service
                     <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -198,11 +200,11 @@ export default function AboutPage() {
       {/* REAL PRODUCT EVIDENCE */}
       <section
         aria-labelledby="proof-title"
-        className="section-shell px-5 py-12 md:px-8 md:py-16"
+        className="ember-section px-5 py-12 md:px-8 md:py-16"
       >
-        <div className="mx-auto grid max-w-7xl overflow-hidden rounded-[1.75rem] border border-white/10 bg-white/[0.03] lg:grid-cols-[0.85fr_1.15fr]">
+        <div className="ember-panel mx-auto grid max-w-7xl overflow-hidden rounded-[1.75rem] lg:grid-cols-[0.85fr_1.15fr]">
           <div className="flex flex-col justify-center p-7 md:p-10">
-            <p className="text-xs font-semibold uppercase tracking-[0.25em] text-neutral-500">
+            <p className="text-xs font-semibold uppercase tracking-[0.25em] ember-kicker">
               Our work
             </p>
 
@@ -213,7 +215,7 @@ export default function AboutPage() {
               Meet StatBet.
             </h2>
 
-            <p className="mt-4 text-sm leading-7 text-neutral-400 md:text-base">
+            <p className="mt-4 text-sm leading-7 ember-copy md:text-base">
               StatBet is a live football intelligence platform developed by GID
               Technologies. It brings match analysis, player intelligence,
               outcome review and performance tracking into a public digital
@@ -225,7 +227,7 @@ export default function AboutPage() {
                 href="https://statbet.gidtechnologies.com/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 rounded-full bg-white px-5 py-3 text-sm font-semibold text-black transition hover:bg-neutral-200"
+                className="ember-button ember-button-primary "
               >
                 Visit StatBet
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -233,7 +235,7 @@ export default function AboutPage() {
 
               <Link
                 href="/statbet"
-                className="inline-flex items-center justify-center gap-2 rounded-full border border-white/15 px-5 py-3 text-sm font-semibold text-white transition hover:bg-white/[0.08]"
+                className="ember-button ember-button-secondary"
               >
                 View Case Study
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -244,18 +246,18 @@ export default function AboutPage() {
           <div className="border-t border-white/10 bg-black/40 p-4 md:p-6 lg:border-l lg:border-t-0">
             <div className="mb-4 flex items-center justify-between gap-3">
               <p className="text-sm font-semibold text-white">
-                StatBet · Football Intelligence
+                StatBet &middot; Football Intelligence
               </p>
 
-              <span className="rounded-full border border-white/15 px-3 py-1 text-[10px] font-semibold uppercase tracking-wider text-neutral-300">
-                Live
+              <span className="rounded-full border border-white/15 px-3 py-1 text-[10px] font-semibold uppercase tracking-wider ember-copy">
+                Product screenshot
               </span>
             </div>
 
             <div className="relative aspect-[16/9] overflow-hidden rounded-xl border border-white/10 bg-black">
               <Image
                 src="/work/StatBet Homepage.png"
-                alt="Screenshot of the live StatBet platform"
+                alt="Recorded screenshot of the StatBet platform"
                 fill
                 sizes="(max-width: 1024px) 100vw, 650px"
                 className="object-cover object-top"
@@ -268,11 +270,11 @@ export default function AboutPage() {
       {/* COMPANY OPERATING APPROACH */}
       <section
         aria-labelledby="approach-title"
-        className="section-shell px-5 py-12 md:px-8 md:py-14"
+        className="ember-section px-5 py-12 md:px-8 md:py-14"
       >
         <div className="mx-auto grid max-w-7xl gap-8 border-t border-white/10 pt-8 lg:grid-cols-[0.8fr_1.2fr]">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.25em] text-neutral-500">
+            <p className="text-xs font-semibold uppercase tracking-[0.25em] ember-kicker">
               How we work
             </p>
 
@@ -283,7 +285,7 @@ export default function AboutPage() {
               Clear scope. Responsible execution.
             </h2>
 
-            <p className="mt-3 max-w-md text-sm leading-7 text-neutral-400">
+            <p className="mt-3 max-w-md text-sm leading-7 ember-copy">
               Every engagement begins with understanding what needs to be
               achieved.
             </p>
@@ -295,12 +297,12 @@ export default function AboutPage() {
                 key={principle}
                 className="flex items-center gap-4 rounded-xl border border-white/10 bg-white/[0.025] p-4"
               >
-                <span className="text-xs font-semibold text-neutral-500">
+                <span className="text-xs font-semibold ember-muted">
                   {String(index + 1).padStart(2, "0")}
                 </span>
 
                 <CheckCircle2
-                  className="h-4 w-4 shrink-0 text-neutral-300"
+                  className="h-4 w-4 shrink-0 ember-copy"
                   aria-hidden="true"
                 />
 
@@ -316,14 +318,14 @@ export default function AboutPage() {
       {/* COMPANY DETAILS & CUSTOMER ACTION */}
       <section
         aria-labelledby="about-contact-title"
-        className="section-shell px-5 pb-24 pt-8 md:px-8 md:pb-28"
+        className="ember-section px-5 pb-24 pt-8 md:px-8 md:pb-28"
       >
-        <div className="mx-auto max-w-7xl rounded-[1.75rem] border border-white/15 bg-white/[0.045] p-7 md:p-10">
+        <div className="ember-panel mx-auto max-w-7xl rounded-[1.75rem] p-7 md:p-10">
           <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
             <div>
-              <p className="mb-3 inline-flex items-center gap-2 text-xs font-medium text-neutral-400">
+              <p className="mb-3 inline-flex items-center gap-2 text-xs font-medium ember-copy">
                 <ShieldCheck className="h-4 w-4" aria-hidden="true" />
-                GID Technologies · RC 9595315
+                GID Technologies &middot; RC 9595315
               </p>
 
               <h2
@@ -333,7 +335,7 @@ export default function AboutPage() {
                 Let's discuss what your business needs.
               </h2>
 
-              <p className="mt-3 max-w-xl text-sm leading-7 text-neutral-400">
+              <p className="mt-3 max-w-xl text-sm leading-7 ember-copy">
                 Tell us about your project, the problem you want to solve or the
                 digital presence you want to improve.
               </p>
@@ -341,7 +343,7 @@ export default function AboutPage() {
 
             <Link
               href="/contact?service=consultation#contact-form"
-              className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-white px-6 py-3.5 text-sm font-semibold text-black transition hover:bg-neutral-200"
+              className="ember-button ember-button-primary shrink-0"
             >
               Contact GID Technologies
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
