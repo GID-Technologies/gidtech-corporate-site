@@ -19,6 +19,8 @@ import {
   Users,
 } from "lucide-react";
 
+import "../../_design/ember-arrival.css";
+
 export const metadata: Metadata = {
   title: "GID Business AI",
   description:
@@ -100,41 +102,41 @@ const businessOutcomes = [
 
 export default function GidBusinessAiPage() {
   return (
-    <main className="min-h-screen bg-black text-white">
+    <main className="gid-ember-home min-h-screen">
       <section className="mx-auto max-w-7xl px-5 pb-24 pt-32 md:px-8 md:pb-32 md:pt-40">
         <Link
           href="/products"
-          className="mb-8 inline-flex rounded-full border border-white/10 bg-white/[0.035] px-4 py-2 text-sm text-neutral-300 transition hover:bg-white/[0.08] hover:text-white"
+          className="mb-8 inline-flex rounded-full border border-white/10 bg-white/[0.035] px-4 py-2 text-sm ember-copy transition hover:bg-white/[0.08] hover:text-white"
         >
-          ← Back to Products
+          &larr; Back to Products
         </Link>
 
         <div className="grid gap-12 lg:grid-cols-[0.94fr_1.06fr] lg:items-center">
           <div>
             <div className="flex flex-wrap gap-2">
-              <span className="rounded-full border border-cyan-200/20 bg-cyan-200/[0.045] px-4 py-2 text-[10px] font-semibold uppercase tracking-[0.15em] text-cyan-100/70">
+              <span className="rounded-full border border-cyan-200/20 bg-cyan-200/[0.045] px-4 py-2 text-[10px] font-semibold uppercase tracking-[0.15em] ember-accent">
                 Active AI Development
               </span>
 
-              <span className="rounded-full border border-white/10 bg-white/[0.035] px-4 py-2 text-[10px] font-semibold uppercase tracking-[0.15em] text-neutral-400">
+              <span className="rounded-full border border-white/10 bg-white/[0.035] px-4 py-2 text-[10px] font-semibold uppercase tracking-[0.15em] ember-copy">
                 Foundation AI Completed
               </span>
 
-              <span className="rounded-full border border-white/10 bg-white/[0.035] px-4 py-2 text-[10px] font-semibold uppercase tracking-[0.15em] text-neutral-400">
+              <span className="rounded-full border border-white/10 bg-white/[0.035] px-4 py-2 text-[10px] font-semibold uppercase tracking-[0.15em] ember-copy">
                 Executive Intelligence In Progress
               </span>
             </div>
 
-            <p className="mt-8 text-xs font-semibold uppercase tracking-[0.32em] text-cyan-200/60">
+            <p className="mt-8 text-xs font-semibold uppercase tracking-[0.32em] ember-kicker">
               GID Business AI
             </p>
 
-            <h1 className="mt-5 max-w-5xl text-balance text-4xl font-semibold tracking-[-0.06em] text-white md:text-7xl">
+            <h1 className="mt-5 max-w-5xl text-balance ember-title text-4xl font-semibold md:text-5xl lg:text-6xl">
               Your business may already have the data. The missing part is
               knowing what to do next.
             </h1>
 
-            <p className="mt-8 max-w-3xl text-lg leading-8 text-neutral-400 md:text-xl">
+            <p className="mt-8 max-w-3xl text-lg leading-8 ember-copy md:text-xl">
               GID Business AI is being developed as an executive intelligence
               system that understands business activity, identifies risks,
               explains performance, finds opportunities, and recommends useful
@@ -144,7 +146,7 @@ export default function GidBusinessAiPage() {
             <div className="mt-9 flex flex-col gap-4 sm:flex-row">
               <Link
                 href="/contact?service=business-ai#contact-form"
-                className="inline-flex items-center justify-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-semibold text-black transition hover:bg-neutral-200"
+                className="ember-button ember-button-primary "
               >
                 Discuss Business AI
                 <ArrowRight className="h-4 w-4" />
@@ -152,7 +154,7 @@ export default function GidBusinessAiPage() {
 
               <Link
                 href="/products#active-development"
-                className="inline-flex items-center justify-center gap-2 rounded-full border border-white/15 bg-white/[0.035] px-6 py-3 text-sm font-semibold text-white transition hover:bg-white/[0.08]"
+                className="ember-button ember-button-secondary"
               >
                 Explore GID Products
                 <ArrowRight className="h-4 w-4" />
@@ -165,8 +167,8 @@ export default function GidBusinessAiPage() {
 
         <section className="mt-24">
           <div className="mx-auto max-w-4xl text-center">
-            <p className="text-xs font-semibold uppercase tracking-[0.3em] text-neutral-500">
-              The business problem
+            <p className="text-xs font-semibold uppercase tracking-[0.3em] ember-kicker">
+              The business problem &middot; Illustrative examples
             </p>
 
             <h2 className="mt-5 text-balance text-3xl font-semibold tracking-[-0.045em] text-white md:text-6xl">
@@ -174,7 +176,7 @@ export default function GidBusinessAiPage() {
               to do.
             </h2>
 
-            <p className="mx-auto mt-6 max-w-3xl text-lg leading-8 text-neutral-400">
+            <p className="mx-auto mt-6 max-w-3xl text-lg leading-8 ember-copy">
               Many businesses already have orders, invoices, customer records,
               inventory information, campaign results, and operational reports.
               The difficulty is understanding what matters and acting before the
@@ -189,13 +191,13 @@ export default function GidBusinessAiPage() {
               return (
                 <article
                   key={area.title}
-                  className="rounded-[1.7rem] border border-white/10 bg-white/[0.025] p-6"
+                  className="ember-panel rounded-[1.7rem] p-6"
                 >
-                  <span className="flex h-11 w-11 items-center justify-center rounded-2xl border border-white/10 bg-white/[0.04]">
+                  <span className="ember-panel flex h-11 w-11 items-center justify-center rounded-2xl">
                     <Icon className="h-5 w-5 text-white" />
                   </span>
 
-                  <p className="mt-6 text-[10px] font-semibold uppercase tracking-[0.2em] text-neutral-600">
+                  <p className="mt-6 text-[10px] font-semibold uppercase tracking-[0.2em] ember-muted">
                     {area.title}
                   </p>
 
@@ -203,7 +205,7 @@ export default function GidBusinessAiPage() {
                     {area.example}
                   </h3>
 
-                  <p className="mt-4 text-sm font-semibold leading-6 text-cyan-100/60">
+                  <p className="mt-4 text-sm font-semibold leading-6 ember-accent">
                     {area.action}
                   </p>
                 </article>
@@ -212,12 +214,12 @@ export default function GidBusinessAiPage() {
           </div>
         </section>
 
-        <section className="mt-24 rounded-[2.2rem] border border-cyan-200/15 bg-cyan-200/[0.025] p-7 md:p-10">
+        <section className="ember-panel mt-24 rounded-[2.2rem] p-7 md:p-10">
           <div className="grid gap-12 lg:grid-cols-[0.78fr_1.22fr] lg:items-center">
             <div>
-              <Sparkles className="h-7 w-7 text-cyan-100/70" />
+              <Sparkles className="h-7 w-7 ember-accent" />
 
-              <p className="mt-7 text-xs font-semibold uppercase tracking-[0.3em] text-cyan-200/55">
+              <p className="mt-7 text-xs font-semibold uppercase tracking-[0.3em] ember-kicker">
                 Commercial value
               </p>
 
@@ -226,7 +228,7 @@ export default function GidBusinessAiPage() {
                 losses.
               </h2>
 
-              <p className="mt-6 text-lg leading-8 text-neutral-400">
+              <p className="mt-6 text-lg leading-8 ember-copy">
                 The objective is to help owners see what is changing, understand
                 why it matters, and know which action deserves attention first.
               </p>
@@ -241,13 +243,13 @@ export default function GidBusinessAiPage() {
                     key={outcome.title}
                     className="rounded-2xl border border-white/10 bg-black/45 p-5"
                   >
-                    <Icon className="h-5 w-5 text-cyan-100/65" />
+                    <Icon className="h-5 w-5 ember-accent" />
 
                     <h3 className="mt-5 text-lg font-semibold text-white">
                       {outcome.title}
                     </h3>
 
-                    <p className="mt-3 text-sm leading-7 text-neutral-500">
+                    <p className="mt-3 text-sm leading-7 ember-muted">
                       {outcome.description}
                     </p>
                   </article>
@@ -257,21 +259,21 @@ export default function GidBusinessAiPage() {
           </div>
         </section>
 
-        <section className="mt-24 rounded-[2.2rem] border border-white/10 bg-white/[0.025] p-7 md:p-10">
+        <section className="ember-panel mt-24 rounded-[2.2rem] p-7 md:p-10">
           <div className="grid gap-10 lg:grid-cols-[1fr_0.8fr] lg:items-center">
             <div>
               <BriefcaseBusiness className="h-7 w-7 text-white" />
 
-              <p className="mt-7 text-xs font-semibold uppercase tracking-[0.3em] text-neutral-500">
+              <p className="mt-7 text-xs font-semibold uppercase tracking-[0.3em] ember-kicker">
                 Current development status
               </p>
 
               <h2 className="mt-5 text-balance text-3xl font-semibold tracking-[-0.045em] text-white md:text-5xl">
-                An active product build—not a finished autonomous operating
+                An active product build &mdash; not a finished autonomous operating
                 system.
               </h2>
 
-              <p className="mt-6 text-lg leading-8 text-neutral-400">
+              <p className="mt-6 text-lg leading-8 ember-copy">
                 Foundation AI has been completed, while Executive Intelligence
                 is currently in progress. Predictive, growth, and autonomous
                 capabilities remain future product directions.
@@ -321,7 +323,7 @@ export default function GidBusinessAiPage() {
                     </p>
                   </div>
 
-                  <span className="text-[9px] font-semibold uppercase tracking-[0.13em] text-neutral-500">
+                  <span className="text-[9px] font-semibold uppercase tracking-[0.13em] ember-kicker">
                     {phase.status}
                   </span>
                 </div>
@@ -331,14 +333,14 @@ export default function GidBusinessAiPage() {
         </section>
 
         <section className="mt-24 rounded-[2.2rem] border border-cyan-200/20 bg-cyan-200/[0.035] p-8 text-center md:p-14">
-          <BrainCircuit className="mx-auto h-8 w-8 text-cyan-100/70" />
+          <BrainCircuit className="mx-auto h-8 w-8 ember-accent" />
 
           <h2 className="mx-auto mt-6 max-w-4xl text-balance text-3xl font-semibold tracking-[-0.045em] text-white md:text-6xl">
             What business decision is taking too long because the information is
             unclear?
           </h2>
 
-          <p className="mx-auto mt-7 max-w-3xl text-lg leading-8 text-neutral-400">
+          <p className="mx-auto mt-7 max-w-3xl text-lg leading-8 ember-copy">
             Tell GID about the business information you already have and the
             decisions you struggle to make from it. We can explore whether the
             GID Business AI direction fits that problem.
@@ -346,7 +348,7 @@ export default function GidBusinessAiPage() {
 
           <Link
             href="/contact?service=business-ai#contact-form"
-            className="mt-9 inline-flex items-center gap-2 rounded-full bg-white px-7 py-3.5 text-sm font-semibold text-black transition hover:bg-neutral-200"
+            className="ember-button ember-button-primary mt-9"
           >
             Discuss GID Business AI
             <ArrowRight className="h-4 w-4" />
@@ -363,7 +365,7 @@ function ExecutiveBriefing() {
       <div className="flex items-start justify-between gap-6 border-b border-white/10 pb-5">
         <div>
           <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-cyan-100/45">
-            Illustrative executive briefing
+            Illustrative executive briefing &mdash; sample data
           </p>
 
           <h2 className="mt-3 text-3xl font-semibold tracking-[-0.045em] text-white">
@@ -378,7 +380,7 @@ function ExecutiveBriefing() {
 
           <p className="mt-2 text-3xl font-semibold text-white">
             82
-            <span className="text-base text-neutral-600">/100</span>
+            <span className="text-base ember-muted">/100</span>
           </p>
         </div>
       </div>
@@ -398,13 +400,13 @@ function ExecutiveBriefing() {
           >
             <BarChart3 className="h-4 w-4 shrink-0 text-cyan-100/50" />
 
-            <p className="text-sm font-medium text-neutral-300">{item}</p>
+            <p className="text-sm font-medium ember-copy">{item}</p>
           </div>
         ))}
       </div>
 
       <div className="mt-5 rounded-2xl border border-white/10 bg-black/45 p-5">
-        <p className="text-[9px] font-semibold uppercase tracking-[0.18em] text-neutral-600">
+        <p className="text-[9px] font-semibold uppercase tracking-[0.18em] ember-muted">
           Recommended focus today
         </p>
 
@@ -418,7 +420,7 @@ function ExecutiveBriefing() {
               key={action}
               className="flex items-center gap-3 rounded-xl border border-white/10 bg-white/[0.025] p-3"
             >
-              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-cyan-200/15 text-[9px] font-semibold text-cyan-100/60">
+              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-cyan-200/15 text-[9px] font-semibold ember-accent">
                 0{index + 1}
               </span>
 
