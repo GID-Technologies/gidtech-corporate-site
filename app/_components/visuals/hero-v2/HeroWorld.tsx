@@ -5,24 +5,35 @@ import Image from "next/image";
 import { Pause, Play } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
+/**
+ * GID TECHNOLOGIES
+ *
+ * Cinematic Business World V2.2
+ * BOUNDLESS CITY
+ *
+ * Desktop:
+ * - Native 2.4:1 cinematic production asset.
+ * - Full-bleed environment.
+ * - No artificial media boundaries.
+ * - No scale transforms.
+ * - No edge masks.
+ *
+ * Mobile and tablet:
+ * - Preserve the existing responsive composition.
+ * - Static landscape presentation.
+ *
+ * Accessibility:
+ * - Respect reduced-motion preferences.
+ * - Preserve the approved playback control.
+ *
+ * Ownership: Cinematic Hero Workstream.
+ */
+
 const DESKTOP_VIDEO =
-  "/visuals/hero-v2/gid-hero-desktop.mp4";
+  "/visuals/hero-v2-2/gid-hero-desktop.mp4";
 
 const POSTER_IMAGE =
-  "/visuals/hero-v2/gid-hero-poster-0001.png";
-
-/**
- * GID Technologies
- * Cinematic Business World V2.1
- *
- * Desktop: wider cinematic landscape composition.
- * Mobile/tablet: uncropped static landscape.
- * Reduced motion: static visual foundation.
- *
- * Desktop media scale: 80%.
- *
- * Motion control remains unchanged.
- */
+  "/visuals/hero-v2-2/gid-hero-poster.png";
 
 export default function HeroWorld() {
   const videoRef = useRef<HTMLVideoElement | null>(null);
@@ -100,99 +111,91 @@ export default function HeroWorld() {
   return (
     <div
       data-gid-world
-      className="absolute inset-0"
+      data-gid-world-version="2.2"
+      className="absolute inset-0 bg-[#020407]"
     >
-      {/* Continuous cinematic atmosphere */}
+      {/* =================================================
+          BOUNDLESS CINEMATIC ENVIRONMENT
+
+          The Blender camera defines the composition.
+
+          The website fills the available stage without
+          shrinking or artificially masking the city.
+          ================================================= */}
 
       <div
-        aria-hidden="true"
+        data-gid-cinematic-media
         className="pointer-events-none absolute inset-0 overflow-hidden"
-        style={{
-          background:
-            "radial-gradient(ellipse at 60% 45%, rgba(9,42,58,0.55), transparent 68%), linear-gradient(180deg,#020407,#061018 60%,#020407)",
-        }}
-      />
+      >
+        {/* Matching static foundation */}
 
-      {/* Wider desktop cinematic composition */}
+        <Image
+          src={POSTER_IMAGE}
+          alt=""
+          fill
+          priority
+          sizes="100vw"
+          draggable={false}
+          className="select-none object-cover object-center"
+        />
 
-      <div className="pointer-events-none absolute inset-0 flex items-center justify-center overflow-hidden">
+        {/* Desktop cinematic animation */}
 
-        <div
-          data-gid-cinematic-media
-          className={[
-            "relative aspect-video w-full",
-            "xl:h-full xl:w-auto xl:max-w-full",
-            "xl:translate-x-[3%]",
-            "xl:scale-[0.8]",
-            "xl:origin-center",
-            "xl:[mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent),linear-gradient(to_bottom,transparent,black_5%,black_95%,transparent)]",
-            "xl:[mask-composite:intersect]",
-          ].join(" ")}
-        >
-
-          <Image
-            src={POSTER_IMAGE}
-            alt=""
-            fill
-            priority
-            sizes="100vw"
-            className="select-none object-contain object-center"
-            draggable={false}
+        {motionAllowed && !videoFailed && (
+          <video
+            ref={videoRef}
+            src={DESKTOP_VIDEO}
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="metadata"
+            aria-hidden="true"
+            tabIndex={-1}
+            disablePictureInPicture
+            disableRemotePlayback
+            onPlaying={handlePlaying}
+            onPause={() => setIsPlaying(false)}
+            onError={handleError}
+            className={[
+              "absolute inset-0 h-full w-full",
+              "object-cover object-center",
+              "transition-opacity duration-500",
+              "motion-reduce:hidden",
+              videoVisible
+                ? "opacity-100"
+                : "opacity-0",
+            ].join(" ")}
           />
-
-          {motionAllowed && !videoFailed && (
-            <video
-              ref={videoRef}
-              src={DESKTOP_VIDEO}
-              autoPlay
-              muted
-              loop
-              playsInline
-              preload="metadata"
-              aria-hidden="true"
-              tabIndex={-1}
-              disablePictureInPicture
-              disableRemotePlayback
-              onPlaying={handlePlaying}
-              onPause={() => setIsPlaying(false)}
-              onError={handleError}
-              className={[
-                "absolute inset-0 h-full w-full",
-                "object-contain object-center",
-                "transition-opacity duration-500",
-                "motion-reduce:hidden",
-                videoVisible
-                  ? "opacity-100"
-                  : "opacity-0",
-              ].join(" ")}
-            />
-          )}
-
-        </div>
+        )}
       </div>
 
-      {/* Soft cinematic transitions */}
+      {/* =================================================
+          CONTENT READABILITY
 
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-8 bg-gradient-to-b from-[#020407] to-transparent xl:h-20"
-      />
+          These are full-stage contrast treatments,
+          not masks around a smaller media rectangle.
 
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-8 bg-gradient-to-t from-[#020407] to-transparent xl:h-20"
-      />
+          Preserve the city across the entire stage,
+          while keeping the company message and
+          business benefits comfortably readable.
+          ================================================= */}
 
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 hidden xl:block"
         style={{
           background:
-            "linear-gradient(90deg,rgba(2,4,7,0.98) 0%,rgba(2,4,7,0.88) 17%,rgba(2,4,7,0.4) 32%,transparent 46%,transparent 77%,rgba(2,4,7,0.58) 100%)",
+            "linear-gradient(90deg, rgba(2,4,7,0.82) 0%, rgba(2,4,7,0.65) 15%, rgba(2,4,7,0.20) 30%, transparent 43%, transparent 76%, rgba(2,4,7,0.22) 87%, rgba(2,4,7,0.55) 100%)",
         }}
       />
 
-      {/* Approved motion control — unchanged */}
+      {/* =================================================
+          APPROVED MOTION CONTROL
+
+          Appearance, position and playback behaviour
+          preserved from the approved V2.1 implementation.
+          ================================================= */}
 
       {motionAllowed && !videoFailed && (
         <button
