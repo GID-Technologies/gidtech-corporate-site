@@ -9,6 +9,8 @@ import {
   ShieldCheck,
 } from "lucide-react";
 
+import "../_design/ember-arrival.css";
+
 export const metadata: Metadata = {
   title: "StatBet | Our Work",
   description:
@@ -56,11 +58,11 @@ const screenshots = [
 
 export default function StatBetPage() {
   return (
-    <main className="min-h-screen bg-black text-white">
-      <section className="section-shell mx-auto max-w-7xl px-5 pb-20 pt-32 md:px-8 md:pb-28 md:pt-40">
+    <main className="gid-ember-home min-h-screen">
+      <section className="ember-section mx-auto max-w-7xl px-5 pb-20 pt-32 md:px-8 md:pb-28 md:pt-40">
         <Link
           href="/"
-          className="mb-10 inline-flex items-center rounded-full border border-white/10 bg-white/[0.035] px-4 py-2 text-sm text-neutral-300 transition hover:bg-white/[0.08] hover:text-white"
+          className="mb-10 inline-flex items-center rounded-full border border-white/10 bg-white/[0.035] px-4 py-2 text-sm ember-copy transition hover:bg-white/[0.08] hover:text-white"
         >
           Back to Home
         </Link>
@@ -68,18 +70,18 @@ export default function StatBetPage() {
         {/* PRODUCT INTRODUCTION */}
         <div className="grid items-center gap-10 lg:grid-cols-[0.95fr_1.05fr] lg:gap-14">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.25em] text-neutral-500">
+            <p className="text-xs font-semibold uppercase tracking-[0.25em] ember-kicker">
               Built by GID Technologies
             </p>
 
             <h1 className="mt-5 text-balance text-4xl font-semibold tracking-[-0.05em] text-white md:text-6xl">
               StatBet.
-              <span className="mt-2 block text-neutral-400">
-                Football intelligence in action.
+              <span className="mt-2 block ember-copy">
+                Football intelligence in motion.
               </span>
             </h1>
 
-            <p className="mt-6 max-w-xl text-base leading-8 text-neutral-400 md:text-lg">
+            <p className="mt-6 max-w-xl text-base leading-8 ember-copy md:text-lg">
               StatBet is our live football intelligence platform, bringing match
               analysis, league intelligence, outcome review and performance
               tracking into one digital experience.
@@ -90,7 +92,7 @@ export default function StatBetPage() {
                 href="https://statbet.gidtechnologies.com/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-semibold text-black transition hover:bg-neutral-200"
+                className="ember-button ember-button-primary "
               >
                 Explore Live Product
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -98,37 +100,37 @@ export default function StatBetPage() {
 
               <Link
                 href="/solutions"
-                className="inline-flex items-center gap-2 rounded-full border border-white/15 px-6 py-3 text-sm font-semibold text-white transition hover:bg-white/[0.08]"
+                className="ember-button ember-button-secondary"
               >
                 Our Services
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
             </div>
 
-            <div className="mt-8 flex items-center gap-2 text-sm text-neutral-400">
+            <div className="mt-8 flex items-center gap-2 text-sm ember-copy">
               <ShieldCheck className="h-4 w-4" aria-hidden="true" />A live
               product by GID Technologies.
             </div>
           </div>
 
-          <div className="overflow-hidden rounded-[1.75rem] border border-white/10 bg-white/[0.035] p-4 md:p-5">
+          <div className="ember-panel overflow-hidden rounded-[1.75rem] p-4 md:p-5">
             <div className="mb-4 flex items-center justify-between gap-3">
               <div>
                 <p className="text-sm font-semibold text-white">StatBet</p>
-                <p className="mt-1 text-xs text-neutral-500">
-                  Public product experience
+                <p className="mt-1 text-xs ember-muted">
+                  Recorded product screenshot
                 </p>
               </div>
 
-              <span className="rounded-full border border-white/15 px-3 py-1 text-xs text-neutral-300">
-                Live
+              <span className="rounded-full border border-white/15 px-3 py-1 text-xs ember-copy">
+                Screenshot
               </span>
             </div>
 
             <div className="relative aspect-[16/9] overflow-hidden rounded-xl border border-white/10">
               <Image
                 src="/work/image.png"
-                alt="Current StatBet homepage"
+                alt="Recorded StatBet homepage"
                 fill
                 priority
                 sizes="(max-width: 1024px) 100vw, 650px"
@@ -154,10 +156,10 @@ export default function StatBetPage() {
               return (
                 <article
                   key={capability.title}
-                  className="rounded-[1.5rem] border border-white/10 bg-white/[0.025] p-6"
+                  className="ember-panel rounded-[1.5rem] p-6"
                 >
                   <Icon
-                    className="h-6 w-6 text-neutral-300"
+                    className="h-6 w-6 ember-copy"
                     aria-hidden="true"
                   />
 
@@ -165,7 +167,7 @@ export default function StatBetPage() {
                     {capability.title}
                   </h3>
 
-                  <p className="mt-2 text-sm leading-7 text-neutral-400">
+                  <p className="mt-2 text-sm leading-7 ember-copy">
                     {capability.description}
                   </p>
                 </article>
@@ -181,7 +183,7 @@ export default function StatBetPage() {
         >
           <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.25em] text-neutral-500">
+              <p className="text-xs font-semibold uppercase tracking-[0.25em] ember-kicker">
                 Product showcase
               </p>
 
@@ -197,18 +199,19 @@ export default function StatBetPage() {
               href="https://statbet.gidtechnologies.com/"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 text-sm font-semibold text-white transition hover:text-neutral-300"
+              className="ember-link "
             >
               Open StatBet
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </a>
           </div>
 
+          <p className="ember-muted mt-4 text-sm">Recorded interface screenshots; figures shown are historical, not live data.</p>
           <div className="mt-6 grid gap-4 lg:grid-cols-3">
             {screenshots.map((shot) => (
               <article
                 key={shot.title}
-                className="overflow-hidden rounded-[1.5rem] border border-white/10 bg-white/[0.025]"
+                className="ember-panel overflow-hidden rounded-[1.5rem]"
               >
                 <div className="relative aspect-[16/9] overflow-hidden bg-black">
                   <Image
@@ -225,7 +228,7 @@ export default function StatBetPage() {
                     {shot.title}
                   </h3>
 
-                  <p className="mt-2 text-sm leading-6 text-neutral-400">
+                  <p className="mt-2 text-sm leading-6 ember-copy">
                     {shot.description}
                   </p>
                 </div>
@@ -237,7 +240,7 @@ export default function StatBetPage() {
         {/* COMMERCIAL CONCLUSION */}
         <section
           aria-labelledby="statbet-contact-heading"
-          className="mt-16 flex flex-col items-start justify-between gap-6 rounded-[1.75rem] border border-white/10 bg-white/[0.045] p-7 md:mt-20 md:p-10 lg:flex-row lg:items-center"
+          className="ember-panel mt-16 flex flex-col items-start justify-between gap-6 rounded-[1.75rem] p-7 md:mt-20 md:p-10 lg:flex-row lg:items-center"
         >
           <div>
             <h2
@@ -247,7 +250,7 @@ export default function StatBetPage() {
               Have a digital project of your own?
             </h2>
 
-            <p className="mt-3 max-w-xl text-sm leading-7 text-neutral-400">
+            <p className="mt-3 max-w-xl text-sm leading-7 ember-copy">
               GID Technologies designs business websites and custom digital
               solutions. Tell us what you want to build or improve.
             </p>
@@ -255,7 +258,7 @@ export default function StatBetPage() {
 
           <Link
             href="/contact?service=consultation#contact-form"
-            className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-white px-6 py-3.5 text-sm font-semibold text-black transition hover:bg-neutral-200"
+            className="ember-button ember-button-primary shrink-0"
           >
             Discuss Your Project
             <ArrowRight className="h-4 w-4" aria-hidden="true" />

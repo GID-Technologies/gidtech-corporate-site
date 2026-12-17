@@ -1,6 +1,9 @@
+import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { ArrowRight, Globe2, ShieldCheck } from "lucide-react";
+
+import "../_design/ember-arrival.css";
 
 export const metadata: Metadata = {
   title: "Our Work",
@@ -13,9 +16,9 @@ export const metadata: Metadata = {
 
 export default function ProductsPage() {
   return (
-    <main className="min-h-screen bg-black px-5 pb-24 pt-32 text-white md:px-8 md:pt-40">
+    <main className="gid-ember-home min-h-screen px-5 pb-24 pt-32 md:px-8 md:pt-40">
       <div className="mx-auto max-w-6xl">
-        <p className="mb-4 text-xs font-semibold uppercase tracking-[0.25em] text-neutral-500">
+        <p className="mb-4 text-xs font-semibold uppercase tracking-[0.25em] ember-kicker">
           Our work
         </p>
 
@@ -23,7 +26,7 @@ export default function ProductsPage() {
           Technology you can see in action.
         </h1>
 
-        <p className="mt-6 max-w-2xl text-base leading-8 text-neutral-400 md:text-lg">
+        <p className="mt-6 max-w-2xl text-base leading-8 ember-copy md:text-lg">
           We build digital products and business solutions with a focus on clear
           experiences and practical execution. Here&apos;s a product you can
           explore today.
@@ -31,10 +34,10 @@ export default function ProductsPage() {
 
         <section
           aria-labelledby="statbet-product-title"
-          className="mt-12 grid gap-8 rounded-[2rem] border border-white/10 bg-white/[0.035] p-7 md:p-10 lg:grid-cols-[1fr_auto] lg:items-center"
+          className="ember-panel mt-12 grid gap-8 rounded-[2rem] p-7 md:p-10 lg:grid-cols-2 lg:items-center"
         >
           <div>
-            <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-white/15 px-3 py-1.5 text-xs font-medium text-neutral-300">
+            <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-white/15 px-3 py-1.5 text-xs font-medium ember-copy">
               <Globe2 className="h-3.5 w-3.5" aria-hidden="true" />
               Live public product
             </div>
@@ -46,12 +49,12 @@ export default function ProductsPage() {
               StatBet
             </h2>
 
-            <p className="mt-4 max-w-2xl text-base leading-7 text-neutral-400">
+            <p className="mt-4 max-w-2xl text-base leading-7 ember-copy">
               A football-intelligence platform bringing match analysis, outcome
               review and performance tracking together in one public experience.
             </p>
 
-            <p className="mt-5 flex items-start gap-2 text-sm leading-6 text-neutral-300">
+            <p className="mt-5 flex items-start gap-2 text-sm leading-6 ember-copy">
               <ShieldCheck
                 className="mt-0.5 h-4 w-4 shrink-0"
                 aria-hidden="true"
@@ -60,12 +63,17 @@ export default function ProductsPage() {
             </p>
           </div>
 
-          <div className="flex flex-col gap-3 sm:flex-row lg:flex-col">
+          <div className="min-w-0">
+            <div className="relative mb-5 aspect-video overflow-hidden rounded-xl border border-white/10 bg-black">
+              <Image src="/work/StatBet Homepage.png" alt="Recorded StatBet interface" fill sizes="(max-width: 1024px) 100vw, 600px" className="object-contain" />
+            </div>
+            <p className="ember-muted mb-4 text-xs">Recorded product screenshot — not live data.</p>
+            <div className="flex flex-wrap gap-3">
             <a
               href="https://statbet.gidtechnologies.com/"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-semibold text-black transition hover:bg-neutral-200"
+              className="ember-button ember-button-primary "
             >
               Explore StatBet
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -73,22 +81,29 @@ export default function ProductsPage() {
 
             <Link
               href="/statbet"
-              className="inline-flex items-center justify-center gap-2 rounded-full border border-white/15 px-6 py-3 text-sm font-semibold text-white transition hover:bg-white/[0.06]"
+              className="ember-button ember-button-secondary"
             >
               View case study
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
+            </div>
           </div>
         </section>
 
+        <section id="active-development" aria-labelledby="development-title" className="ember-section ember-panel mt-8 p-7 md:p-10">
+          <p className="ember-kicker">Product development</p>
+          <h2 id="development-title" className="ember-title mt-4 text-3xl font-semibold">GID Business AI</h2>
+          <p className="ember-copy mt-4 max-w-2xl leading-7">An executive intelligence product being developed to help businesses understand performance, identify risks and prioritise action. Not currently presented as a finished public product.</p>
+          <Link href="/products/gid-business-ai" className="ember-link mt-6">Explore the product direction <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
+        </section>
         <div className="mt-10 flex flex-col justify-between gap-5 border-t border-white/10 pt-8 sm:flex-row sm:items-center">
-          <p className="max-w-xl text-sm leading-7 text-neutral-400">
+          <p className="max-w-xl text-sm leading-7 ember-copy">
             Need a website, a business tool or a custom digital solution?
           </p>
 
           <Link
             href="/solutions"
-            className="inline-flex items-center gap-2 text-sm font-semibold text-white transition hover:text-neutral-300"
+            className="ember-link "
           >
             Explore our services
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
